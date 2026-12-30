@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#065f46" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Volac OTS" />
+  <meta name="apple-mobile-web-app-title" content="Volac Observe" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Volac Safety OTS</title>
+  <title>Volac Safety Observation</title>
   <style>
     :root {
-      --primary: #047857;
-      --primary-dark: #065f46;
-      --primary-soft: #d1fae5;
-      --accent: #a3e635;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
       --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
@@ -26,7 +25,9 @@
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --warn: #d97706;
+      --warn-soft: #fef3c7;
       --ok: #059669;
+      --ok-soft: #d1fae5;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -46,32 +47,21 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
+      background: var(--primary);
       color: #fff;
       padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
-    .header-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .header-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-    .header-pill {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--accent);
-      color: #064e3b;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .header-sub { font-size: 11px; opacity: 0.88; margin-top: 1px; }
+    .header-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .header-sub { font-size: 11px; opacity: 0.85; }
     .header-actions { display: flex; gap: 8px; }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       border: none;
       color: #fff;
       border-radius: 10px;
@@ -83,7 +73,7 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .icon-btn:active { background: rgba(255, 255, 255, 0.3); }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
 
     .top-banner {
       display: none;
@@ -136,20 +126,16 @@
     .panel-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
     .panel-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 
-    .section-divider {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary-dark);
-      margin: 18px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--primary-soft);
+    .admin-session-note {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
     }
-    .section-divider.first { margin-top: 4px; }
 
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
@@ -158,6 +144,7 @@
 
     input[type="text"],
     input[type="password"],
+    input[type="date"],
     select,
     textarea {
       width: 100%;
@@ -174,11 +161,11 @@
 
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     input[readonly] { background: #f8fafc; color: #334155; border-style: dashed; cursor: not-allowed; }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 88px; resize: vertical; }
 
     .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-photo {
-      background: #ecfdf5;
+      background: #f0fdfa;
       border: 1.5px dashed var(--primary);
       color: var(--primary-dark);
       border-radius: 10px;
@@ -201,9 +188,10 @@
       border: 1px solid var(--border);
       background: #0f172a;
     }
-    .photo-preview-wrap img { width: 100%; max-height: 260px; object-fit: contain; display: block; }
+
+    .photo-preview-wrap img { width: 100%; max-height: 280px; object-fit: contain; display: block; }
     .photo-meta {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
       font-size: 11.5px;
       padding: 6px 10px;
@@ -256,17 +244,28 @@
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .filter-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    @media (min-width: 640px) {
-      .filter-row { grid-template-columns: 1.4fr 1fr 1fr; }
-      .filter-subrow { display: contents; }
+
+    .filter-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 640px) { .filter-row { grid-template-columns: 1.6fr 1fr; } }
+
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
     }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .ots-card {
+    .obs-card {
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -276,51 +275,58 @@
       flex-direction: column;
     }
 
-    .pair-img-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: #0f172a;
-      cursor: pointer;
-    }
-    .pair-img-box {
+    .obs-img-wrap {
       position: relative;
+      width: 100%;
       aspect-ratio: 4 / 3;
       background: #e2e8f0;
       overflow: hidden;
+      cursor: pointer;
     }
-    .pair-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .img-tag {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      color: #fff;
-      background: rgba(15, 23, 42, 0.78);
-    }
-    .img-tag.after { background: rgba(4, 120, 87, 0.92); }
+    .obs-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .ots-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .ots-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .ots-kawasan { font-size: 15px; font-weight: 700; }
-    .ots-date { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-    .ots-block { font-size: 13px; color: #334155; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .ots-meta {
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .badge-inline { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .st-non { background: var(--danger-soft); color: var(--danger); }
+    .st-prog { background: var(--warn-soft); color: var(--warn); }
+    .st-done { background: var(--ok-soft); color: var(--ok); }
+
+    .obs-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .obs-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .obs-kawasan { font-size: 15px; font-weight: 700; }
+    .obs-date { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .obs-desc {
+      font-size: 13.5px;
+      color: #334155;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .obs-meta {
       font-size: 12px;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       gap: 2px;
       margin-top: auto;
-      padding-top: 7px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
-    .ots-pic-fix { font-weight: 600; color: var(--primary); }
-    .ots-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .ots-actions.single { grid-template-columns: 1fr; }
+    .obs-pic-fix { font-weight: 600; color: var(--primary-dark); }
+    .obs-pic-fix.is-done { color: var(--ok); }
+    .obs-pic-fix.is-prog { color: var(--warn); }
+    .obs-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
 
     /* Dashboard */
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -340,6 +346,53 @@
     .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
+    /* Kontrol Periode & Urutan Dashboard */
+    .dash-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dash-controls select {
+      width: auto;
+      min-width: 155px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      flex: 1 1 155px;
+    }
+    .custom-range-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .custom-range-box.show { display: flex; }
+    @media (min-width: 640px) {
+      .custom-range-row-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    .custom-range-row-pair { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) {
+      .custom-range-row-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    .range-field {
+      display: grid;
+      grid-template-columns: 54px 1fr 82px;
+      align-items: center;
+      gap: 6px;
+    }
+    .range-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .range-field select { padding: 7px 8px; font-size: 13px; font-weight: 600; }
+    .range-swap-note { font-size: 11.5px; color: var(--warn); font-weight: 600; display: none; }
+    .range-swap-note.show { display: block; }
+
+    /* Rincian Bintang Safety & Prioritas */
+    .rating-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 640px) { .rating-grid { grid-template-columns: 1fr 1fr; } }
     .rating-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -355,23 +408,24 @@
       padding-bottom: 6px;
       border-bottom: 1px dashed var(--border);
     }
-    .rating-box-title { font-size: 14px; font-weight: 700; }
-    .rating-box-avg { font-size: 12px; font-weight: 700; color: var(--primary-dark); }
+    .rating-box-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .rating-box-avg { font-size: 12px; font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
     .rating-star-row { margin-bottom: 8px; }
     .rating-star-row:last-child { margin-bottom: 0; }
     .rating-star-lbl { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
     .rating-star-ico { color: #f59e0b; }
     .rating-star-note { font-weight: 500; color: var(--muted); font-size: 11px; margin-left: 2px; }
 
+    /* Performa PIC Perbaikan */
     .pic-dash-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .pic-dash-head select { width: auto; min-width: 150px; padding: 7px 10px; font-size: 13px; font-weight: 600; }
+    .pic-dash-head select { width: auto; min-width: 170px; padding: 7px 10px; font-size: 13px; font-weight: 600; }
 
     .pic-list { display: flex; flex-direction: column; gap: 8px; }
     .pic-row {
@@ -387,8 +441,9 @@
       gap: 12px;
       font-family: inherit;
       color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
     }
-    .pic-row:active { background: #ecfdf5; border-color: var(--primary); }
+    .pic-row:active { background: #f0fdfa; border-color: var(--primary); }
 
     .pic-avatar {
       flex-shrink: 0;
@@ -403,7 +458,7 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
     }
     .pic-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pic-initials { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .pic-initials { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; letter-spacing: 0.02em; }
 
     .pic-info { flex: 1; min-width: 0; }
     .pic-name { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -411,27 +466,20 @@
     .pic-score { text-align: right; flex-shrink: 0; }
     .pic-num { font-size: 20px; font-weight: 800; color: var(--ok); line-height: 1; }
     .pic-num-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .pic-chev { font-size: 20px; color: #94a3b8; font-weight: 700; }
+    .pic-chev { font-size: 20px; color: #94a3b8; font-weight: 700; margin-left: 2px; }
 
+    /* Modal PIC Detail */
     .pic-profile-head { display: flex; align-items: center; gap: 12px; }
-    .pic-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
-    .pic-mini-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
-    .pic-mini-val { font-size: 22px; font-weight: 800; }
-    .pic-mini-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-
-    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .chip {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
+    .pic-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
+    .pic-mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
     }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .pic-mini-val { font-size: 20px; font-weight: 800; }
+    .pic-mini-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.25; }
 
     .pic-month-btn {
       width: 100%;
@@ -444,12 +492,19 @@
       font-family: inherit;
       margin-bottom: 4px;
     }
-    .pic-month-btn.active { background: #ecfdf5; border-color: var(--primary); }
+    .pic-month-btn.active { background: #f0fdfa; border-color: var(--primary); }
 
     .pic-hist-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-    .pic-hist-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .pic-hist-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pic-hist-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .pic-hist-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .pic-photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .pic-photo-pair.single { grid-template-columns: 1fr; }
     .pic-photo-box {
       border-radius: 8px;
       overflow: hidden;
@@ -460,6 +515,17 @@
       display: block;
     }
     .pic-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pic-photo-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -500,14 +566,16 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
+      padding: 0;
     }
     .overlay.show { display: flex; }
     @media (min-width: 640px) { .overlay { align-items: center; padding: 16px; } }
 
     #picModal { z-index: 50; }
     #detailModal { z-index: 55; }
-    #editModal { z-index: 60; }
-    #editAuthModal { z-index: 65; }
+    #followupModal { z-index: 60; }
+    #followupAuthModal { z-index: 65; }
+    #inputAuthModal { z-index: 65; }
     #deleteModal { z-index: 65; }
     #iosInstallModal { z-index: 70; }
 
@@ -534,7 +602,7 @@
     .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 999px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
     .detail-grid { display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 13.5px; }
-    .detail-img { width: 100%; max-height: 300px; object-fit: contain; background: #0f172a; border-radius: 10px; display: block; }
+    .detail-img { width: 100%; max-height: 320px; object-fit: contain; background: #0f172a; border-radius: 10px; display: block; }
     .detail-row { padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
     .detail-key { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
@@ -543,7 +611,7 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: linear-gradient(160deg, #065f46 0%, #0f766e 100%);
+      background: linear-gradient(160deg, #0f766e 0%, #134e4a 100%);
       display: none;
       align-items: center;
       justify-content: center;
@@ -556,7 +624,7 @@
       max-width: 360px;
       border-radius: 18px;
       padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
       text-align: center;
     }
     .pin-err { color: var(--danger); font-size: 12.5px; font-weight: 600; min-height: 18px; margin: 6px 0 10px; }
@@ -565,7 +633,7 @@
     .loading-mask {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.45);
       z-index: 90;
       display: none;
       flex-direction: column;
@@ -580,7 +648,7 @@
     .spinner {
       width: 36px;
       height: 36px;
-      border: 4px solid rgba(255, 255, 255, 0.3);
+      border: 4px solid rgba(255,255,255,0.3);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -599,7 +667,7 @@
       font-size: 13px;
       font-weight: 600;
       z-index: 100;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
       display: none;
       max-width: 90vw;
       text-align: center;
@@ -632,11 +700,11 @@
   <!-- PIN GATE -->
   <div id="pinScreen" class="pin-screen">
     <div class="pin-card">
-      <div style="font-size:38px;margin-bottom:8px;">⚡</div>
-      <h2 id="pinAppTitle" style="margin:0 0 6px;font-size:19px;">Volac Safety OTS</h2>
-      <p style="margin:0 0 18px;font-size:13px;color:#64748b;">Masukkan PIN bersama tim untuk membuka aplikasi On The Spot Correction.</p>
+      <div style="font-size:38px;margin-bottom:8px;">🦺</div>
+      <h2 id="pinAppTitle" style="margin:0 0 6px;font-size:19px;">Volac Safety Observation</h2>
+      <p style="margin:0 0 18px;font-size:13px;color:#64748b;">Masukkan PIN bersama tim untuk membuka aplikasi observasi.</p>
       <form onsubmit="handlePinSubmit(event)">
-        <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" autocomplete="off" style="text-align:center;font-size:18px;letter-spacing:4px;" />
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" autocomplete="new-password" style="text-align:center;font-size:18px;letter-spacing:4px;" />
         <div id="pinErr" class="pin-err"></div>
         <button type="submit" class="btn btn-primary">Masuk</button>
       </form>
@@ -646,10 +714,7 @@
   <!-- HEADER -->
   <header class="app-header">
     <div>
-      <div class="header-title-row">
-        <div id="headerTitle" class="header-title">Volac Safety OTS</div>
-        <span class="header-pill">On The Spot</span>
-      </div>
+      <div id="headerTitle" class="header-title">Volac Safety Observation</div>
       <div class="header-sub" id="headerSub">Menghubungkan...</div>
     </div>
     <div class="header-actions">
@@ -661,59 +726,47 @@
   <main class="container">
     <!-- CONFIG WARNING -->
     <div id="configBanner" class="top-banner banner-warn">
-      <span>Isi variabel <strong>API_URL</strong> di dalam <code>index.html</code> dengan link <code>/exec</code> Apps Script punya Database Volac OTSC.</span>
+      <span>Isi variabel <strong>API_URL</strong> di dalam <code>index.html</code> dengan link <code>/exec</code> Apps Script.</span>
     </div>
 
-    <!-- INSTALL BANNER -->
+    <!-- INSTALL BANNER (ANDROID / IPHONE) -->
     <div id="installBanner" class="top-banner banner-install">
-      <span id="installBannerText">Pasang Volac OTS ke layar utama biar tampil layar penuh.</span>
+      <span id="installBannerText">Pasang aplikasi ke layar utama biar bisa dibuka layar penuh.</span>
       <div style="display:flex;align-items:center;gap:6px;">
         <button type="button" id="installActionBtn" class="banner-btn" onclick="triggerInstall()">Instal</button>
         <button type="button" class="banner-close" onclick="dismissInstallBanner()" aria-label="Tutup">×</button>
       </div>
     </div>
 
-    <!-- TAB 1: LIST KOREKSI -->
+    <!-- TAB 1: LIST TEMUAN -->
     <section id="tab-list" class="tab-pane active">
       <div class="filter-box">
         <div class="filter-row">
-          <input id="searchInput" type="text" placeholder="Cari temuan, perbaikan, kawasan, PIC, ID..." oninput="applyFilters()" />
-          <div class="filter-subrow">
-            <select id="filterKawasan" onchange="applyFilters()">
-              <option value="ALL">Semua Kawasan</option>
-            </select>
-            <select id="filterMonth" onchange="applyFilters()">
-              <option value="ALL">Semua Bulan</option>
-            </select>
-          </div>
+          <input id="searchInput" type="text" placeholder="Cari temuan, kawasan, PIC, ID..." oninput="applyFilters()" />
+          <select id="filterKawasan" onchange="applyFilters()">
+            <option value="ALL">Semua Kawasan</option>
+          </select>
+        </div>
+        <div class="chip-row" id="statusChips">
+          <button type="button" class="chip active" data-st="ALL" onclick="setStatusFilter('ALL')">Semua</button>
+          <button type="button" class="chip" data-st="Non Progress" onclick="setStatusFilter('Non Progress')">Non Progress</button>
+          <button type="button" class="chip" data-st="In Progress" onclick="setStatusFilter('In Progress')">In Progress</button>
+          <button type="button" class="chip" data-st="Complete" onclick="setStatusFilter('Complete')">Complete</button>
         </div>
       </div>
       <div id="cardsWrap" class="cards-grid"></div>
     </section>
 
-    <!-- TAB 2: INPUT OTS -->
+    <!-- TAB 2: INPUT OBSERVASI (TERKUNCI ADMIN_PIN) -->
     <section id="tab-input" class="tab-pane">
       <div class="panel">
-        <h2 class="panel-title">Input Koreksi di Tempat</h2>
-        <p class="panel-sub">Catat temuan sekaligus bukti perbaikan langsung. Foto otomatis dikompres di HP.</p>
+        <h2 class="panel-title">Input Observasi Baru</h2>
+        <p class="panel-sub">Foto otomatis dikompres di HP sebelum diunggah ke Google Drive.</p>
+        <div class="admin-session-note">Sesi Admin aktif. Form ini otomatis terkunci kembali setelah temuan terkirim atau saat berpindah tab.</div>
 
-        <form id="otsForm" onsubmit="handleOtsSubmit(event)">
-          <div class="section-divider first">1. Data Temuan (Sebelum)</div>
-
+        <form id="findingForm" onsubmit="handleFindingSubmit(event)">
           <div class="field">
-            <label>Kawasan <span class="req">*</span></label>
-            <select id="inKawasan" required onchange="onKawasanChange('in')">
-              <option value="">-- Pilih Kawasan --</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>PIC Kawasan/Zona <span class="req">*</span></label>
-            <input id="inPicZona" type="text" readonly placeholder="Otomatis terisi setelah pilih kawasan" />
-          </div>
-
-          <div class="field">
-            <label>Bukti Temuan / Sebelum <span class="req">*</span></label>
+            <label>Bukti Temuan <span class="req">*</span></label>
             <input id="temuanCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="onPhotoPicked(this,'temuan')" />
             <input id="temuanGal" type="file" accept="image/*" style="display:none" onchange="onPhotoPicked(this,'temuan')" />
             <div class="photo-btns">
@@ -730,8 +783,36 @@
           </div>
 
           <div class="field">
+            <label>Tanggal Observasi <span class="req">*</span></label>
+            <input id="inTanggal" type="text" readonly />
+            <div class="hint">Terisi otomatis sesuai tanggal hari ini (WIB).</div>
+          </div>
+
+          <div class="field">
+            <label>Kawasan <span class="req">*</span></label>
+            <select id="inKawasan" required onchange="onKawasanChange()">
+              <option value="">-- Pilih Kawasan --</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>PIC Kawasan/Zona <span class="req">*</span></label>
+            <input id="inPicZona" type="text" readonly placeholder="Otomatis terisi setelah pilih kawasan" />
+          </div>
+
+          <div class="field">
             <label>Deskripsi Temuan <span class="req">*</span></label>
-            <textarea id="inDeskripsiTemuan" required placeholder="Jelaskan kondisi temuan dan titik spesifik lokasinya..."></textarea>
+            <textarea id="inDeskripsi" required placeholder="Jelaskan kondisi temuan dan titik spesifik lokasinya..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Nama Observer <span class="req">*</span></label>
+            <select id="inObserverSel" required onchange="onObserverChange()">
+              <option value="">-- Pilih Observer --</option>
+            </select>
+            <div id="obsOtherWrap" style="display:none;margin-top:8px;">
+              <input id="inObserverOther" type="text" placeholder="Ketik nama lengkap observer" />
+            </div>
           </div>
 
           <div class="field">
@@ -740,47 +821,22 @@
             <div class="hint">1 Bintang berarti kondisi safety terburuk.</div>
           </div>
 
-          <div class="section-divider">2. Tindakan Perbaikan (Sesudah)</div>
-
           <div class="field">
-            <label>Bukti Perbaikan / Sesudah <span class="req">*</span></label>
-            <input id="perbaikanCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="onPhotoPicked(this,'perbaikan')" />
-            <input id="perbaikanGal" type="file" accept="image/*" style="display:none" onchange="onPhotoPicked(this,'perbaikan')" />
-            <div class="photo-btns">
-              <button type="button" class="btn-photo" onclick="document.getElementById('perbaikanCam').click()">📷 Buka Kamera</button>
-              <button type="button" class="btn-photo" onclick="document.getElementById('perbaikanGal').click()">🖼️ Pilih Galeri</button>
-            </div>
-            <div id="perbaikanPreviewWrap" class="photo-preview-wrap">
-              <img id="perbaikanPreviewImg" alt="Preview Perbaikan" />
-              <div class="photo-meta">
-                <span id="perbaikanSizeTxt">-</span>
-                <button type="button" class="btn-clear-photo" onclick="clearPhoto('perbaikan')">Hapus</button>
-              </div>
-            </div>
+            <label>Prioritas Penyelesaian <span class="req">*</span></label>
+            <div class="star-group" id="starsPrioritas"></div>
+            <div class="hint">5 Bintang berarti harus segera diselesaikan.</div>
           </div>
 
           <div class="field">
-            <label>Deskripsi Perbaikan <span class="req">*</span></label>
-            <textarea id="inDeskripsiPerbaikan" required placeholder="Jelaskan tindakan perbaikan langsung yang sudah dilakukan..."></textarea>
-          </div>
-
-          <div class="field">
-            <label>PIC Perbaikan <span class="req">*</span></label>
-            <select id="inPicPerbaikanSel" required onchange="onPicChange('in')">
-              <option value="">-- Pilih PIC Perbaikan --</option>
+            <label>Status Awal</label>
+            <select id="inStatus">
+              <option value="Non Progress">Non Progress</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Complete">Complete</option>
             </select>
-            <div id="inPicOtherWrap" style="display:none;margin-top:8px;">
-              <input id="inPicPerbaikanOther" type="text" placeholder="Ketik nama PIC perbaikan" />
-            </div>
           </div>
 
-          <div class="field">
-            <label>Tanggal Perbaikan <span class="req">*</span></label>
-            <input id="inTanggal" type="text" readonly />
-            <div class="hint">Terkunci otomatis sesuai tanggal hari ini (WIB) dari server.</div>
-          </div>
-
-          <button type="submit" id="btnSubmitOts" class="btn btn-primary">Simpan Laporan OTS</button>
+          <button type="submit" id="btnSubmitFinding" class="btn btn-primary">Kirim Temuan</button>
         </form>
       </div>
     </section>
@@ -790,22 +846,82 @@
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="panel">
+        <h3 class="panel-title" style="font-size:15.5px;">Persentase Penyelesaian</h3>
+        <div class="bar-head" style="margin-top:10px;">
+          <span>Temuan Complete</span>
+          <span id="completionPctTxt">0%</span>
+        </div>
+        <div class="bar-track" style="height:14px;">
+          <div id="completionBar" class="bar-fill" style="width:0%;background:var(--ok);"></div>
+        </div>
+        <div id="avgRatingTxt" class="hint" style="margin-top:10px;"></div>
+        <div id="ratingBreakdownWrap" class="rating-grid"></div>
+      </div>
+
+      <div class="panel">
         <div class="pic-dash-head">
           <div>
             <h3 class="panel-title" style="font-size:15.5px;margin:0;">PIC Perbaikan</h3>
-            <div class="hint" style="margin-top:2px;">Ketuk nama PIC untuk melihat rekap per bulan dan foto sebelum/sesudah.</div>
+            <div class="hint" style="margin-top:2px;">Ketuk nama PIC untuk melihat riwayat, rekap per bulan, dan foto.</div>
           </div>
-          <select id="picDashMonth" onchange="renderPicPerformance()"></select>
+          <select id="picDashMonth" onchange="onPicMonthChange()"></select>
         </div>
+
+        <div id="picCustomRange" class="custom-range-box">
+          <div class="custom-range-row-pair">
+            <div class="range-field">
+              <span class="range-lbl">Dari</span>
+              <select id="picCustomStartM" onchange="onPicCustomChange()"></select>
+              <select id="picCustomStartY" onchange="onPicCustomChange()"></select>
+            </div>
+            <div class="range-field">
+              <span class="range-lbl">Sampai</span>
+              <select id="picCustomEndM" onchange="onPicCustomChange()"></select>
+              <select id="picCustomEndY" onchange="onPicCustomChange()"></select>
+            </div>
+          </div>
+          <div id="picCustomSwapNote" class="range-swap-note"></div>
+        </div>
+
         <div id="picPerfWrap" class="pic-list"></div>
       </div>
 
       <div class="panel">
-        <div id="safetyBreakdownWrap"></div>
+        <h3 class="panel-title" style="font-size:15.5px;margin-bottom:12px;">Distribusi Status</h3>
+        <div id="statusBars"></div>
       </div>
 
       <div class="panel">
-        <h3 class="panel-title" style="font-size:15.5px;margin-bottom:12px;">Jumlah Koreksi per Kawasan</h3>
+        <div class="pic-dash-head">
+          <div>
+            <h3 class="panel-title" style="font-size:15.5px;margin:0;">Jumlah Temuan per Kawasan</h3>
+            <div class="hint" style="margin-top:2px;" id="kawSummarySub">Mengacu ke tanggal observasi.</div>
+          </div>
+          <div class="dash-controls">
+            <select id="kawDashMonth" onchange="onKawMonthChange()"></select>
+            <select id="kawSortOrder" onchange="onKawSortChange()">
+              <option value="DESC">Terbanyak → Tidak ada (0)</option>
+              <option value="ASC">Tidak ada (0) → Terbanyak</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="kawCustomRange" class="custom-range-box">
+          <div class="custom-range-row-pair">
+            <div class="range-field">
+              <span class="range-lbl">Dari</span>
+              <select id="kawCustomStartM" onchange="onKawCustomChange()"></select>
+              <select id="kawCustomStartY" onchange="onKawCustomChange()"></select>
+            </div>
+            <div class="range-field">
+              <span class="range-lbl">Sampai</span>
+              <select id="kawCustomEndM" onchange="onKawCustomChange()"></select>
+              <select id="kawCustomEndY" onchange="onKawCustomChange()"></select>
+            </div>
+          </div>
+          <div id="kawCustomSwapNote" class="range-swap-note"></div>
+        </div>
+
         <div id="kawasanBars"></div>
       </div>
     </section>
@@ -822,138 +938,134 @@
     </div>
   </div>
 
-  <!-- MODAL DETAIL -->
-  <div id="detailModal" class="overlay" onclick="if(event.target===this) closeModal('detailModal')">
+  <!-- MODAL FOLLOW-UP (PERBAIKI) -->
+  <div id="followupModal" class="overlay" onclick="if(event.target===this) closeModal('followupModal')">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <h3 class="modal-title">Detail Laporan OTS</h3>
-          <span id="detIdBadge" class="id-tag"></span>
+          <h3 class="modal-title">Follow-up Perbaikan</h3>
+          <span id="fuIdBadge" class="id-tag"></span>
         </div>
-        <button type="button" class="close-btn" onclick="closeModal('detailModal')">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('followupModal')">×</button>
       </div>
-      <div id="detailContent" class="detail-grid"></div>
-      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
-        <button type="button" id="detEditBtn" class="btn btn-primary" style="display:none;">Edit Data (Admin)</button>
-        <button type="button" id="detDeleteBtn" class="btn btn-danger-outline" style="display:none;">Hapus Laporan (Admin)</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- MODAL VERIFIKASI ADMIN UNTUK EDIT -->
-  <div id="editAuthModal" class="overlay" onclick="if(event.target===this) closeModal('editAuthModal')">
-    <div class="modal-sheet" style="max-width:420px;">
-      <div class="modal-head">
-        <h3 class="modal-title">Akses Edit (Admin)</h3>
-        <button type="button" class="close-btn" onclick="closeModal('editAuthModal')">×</button>
-      </div>
-      <p style="font-size:13.5px;margin:0 0 12px;">Masukkan <strong>ADMIN PIN</strong> untuk membuka form edit laporan <strong id="editAuthTargetId"></strong>.</p>
-      <form onsubmit="handleEditAuthSubmit(event)">
+      <form id="followupForm" onsubmit="handleFollowupSubmit(event)">
         <div class="field">
-          <label>ADMIN PIN <span class="req">*</span></label>
-          <input id="editAdminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan ADMIN PIN" autocomplete="off" />
+          <label>PIC Kawasan/Zona</label>
+          <input id="fuPicZona" type="text" readonly />
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('editAuthModal')">Batal</button>
-          <button type="submit" id="btnVerifyEditAdmin" class="btn btn-primary">Lanjut Edit</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- MODAL EDIT -->
-  <div id="editModal" class="overlay" onclick="if(event.target===this) closeModal('editModal')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <h3 class="modal-title">Edit Laporan OTS</h3>
-          <span id="editIdBadge" class="id-tag"></span>
-        </div>
-        <button type="button" class="close-btn" onclick="closeModal('editModal')">×</button>
-      </div>
-
-      <form id="editForm" onsubmit="handleEditSubmit(event)">
         <div class="field">
-          <label>Kawasan <span class="req">*</span></label>
-          <select id="editKawasan" required onchange="onKawasanChange('edit')">
-            <option value="">-- Pilih Kawasan --</option>
+          <label>Status <span class="req">*</span></label>
+          <select id="fuStatus" required>
+            <option value="Non Progress">Non Progress</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Complete">Complete</option>
           </select>
         </div>
 
         <div class="field">
-          <label>PIC Kawasan/Zona</label>
-          <input id="editPicZona" type="text" readonly />
-        </div>
-
-        <div class="field">
-          <label>Ganti Bukti Temuan / Sebelum (opsional)</label>
-          <input id="editTemuanCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="onPhotoPicked(this,'editTemuan')" />
-          <input id="editTemuanGal" type="file" accept="image/*" style="display:none" onchange="onPhotoPicked(this,'editTemuan')" />
+          <label>Foto Perbaikan <span class="req">*</span></label>
+          <input id="perbaikanCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="onPhotoPicked(this,'perbaikan')" />
+          <input id="perbaikanGal" type="file" accept="image/*" style="display:none" onchange="onPhotoPicked(this,'perbaikan')" />
           <div class="photo-btns">
-            <button type="button" class="btn-photo" onclick="document.getElementById('editTemuanCam').click()">📷 Buka Kamera</button>
-            <button type="button" class="btn-photo" onclick="document.getElementById('editTemuanGal').click()">🖼️ Pilih Galeri</button>
+            <button type="button" class="btn-photo" onclick="document.getElementById('perbaikanCam').click()">📷 Buka Kamera</button>
+            <button type="button" class="btn-photo" onclick="document.getElementById('perbaikanGal').click()">🖼️ Pilih Galeri</button>
           </div>
-          <div class="hint">Biarkan kosong jika foto temuan sebelumnya tidak diganti.</div>
-          <div id="editTemuanPreviewWrap" class="photo-preview-wrap">
-            <img id="editTemuanPreviewImg" alt="Preview Temuan Baru" />
+          <div id="perbaikanRequiredNote" class="hint">Wajib diunggah sebagai bukti perbaikan.</div>
+          <div id="perbaikanExistingNote" class="hint" style="display:none;">Foto perbaikan sebelumnya sudah tersimpan. Unggah baru hanya jika ingin mengganti.</div>
+          <div id="perbaikanPreviewWrap" class="photo-preview-wrap">
+            <img id="perbaikanPreviewImg" alt="Preview Perbaikan" />
             <div class="photo-meta">
-              <span id="editTemuanSizeTxt">-</span>
-              <button type="button" class="btn-clear-photo" onclick="clearPhoto('editTemuan')">Hapus</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Deskripsi Temuan <span class="req">*</span></label>
-          <textarea id="editDeskripsiTemuan" required></textarea>
-        </div>
-
-        <div class="field">
-          <label>Kondisi Safety <span class="req">*</span></label>
-          <div class="star-group" id="editStarsSafety"></div>
-        </div>
-
-        <div class="field">
-          <label>Ganti Bukti Perbaikan / Sesudah (opsional)</label>
-          <input id="editPerbaikanCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="onPhotoPicked(this,'editPerbaikan')" />
-          <input id="editPerbaikanGal" type="file" accept="image/*" style="display:none" onchange="onPhotoPicked(this,'editPerbaikan')" />
-          <div class="photo-btns">
-            <button type="button" class="btn-photo" onclick="document.getElementById('editPerbaikanCam').click()">📷 Buka Kamera</button>
-            <button type="button" class="btn-photo" onclick="document.getElementById('editPerbaikanGal').click()">🖼️ Pilih Galeri</button>
-          </div>
-          <div class="hint">Biarkan kosong jika foto perbaikan sebelumnya tidak diganti.</div>
-          <div id="editPerbaikanPreviewWrap" class="photo-preview-wrap">
-            <img id="editPerbaikanPreviewImg" alt="Preview Perbaikan Baru" />
-            <div class="photo-meta">
-              <span id="editPerbaikanSizeTxt">-</span>
-              <button type="button" class="btn-clear-photo" onclick="clearPhoto('editPerbaikan')">Hapus</button>
+              <span id="perbaikanSizeTxt">-</span>
+              <button type="button" class="btn-clear-photo" onclick="clearPhoto('perbaikan')">Hapus</button>
             </div>
           </div>
         </div>
 
         <div class="field">
           <label>Deskripsi Perbaikan <span class="req">*</span></label>
-          <textarea id="editDeskripsiPerbaikan" required></textarea>
+          <textarea id="fuDeskripsi" required placeholder="Jelaskan tindakan perbaikan yang sudah dilakukan..."></textarea>
         </div>
 
         <div class="field">
           <label>PIC Perbaikan <span class="req">*</span></label>
-          <select id="editPicPerbaikanSel" required onchange="onPicChange('edit')">
+          <select id="fuPicPerbaikanSel" required onchange="onPicPerbaikanChange()">
             <option value="">-- Pilih PIC Perbaikan --</option>
           </select>
-          <div id="editPicOtherWrap" style="display:none;margin-top:8px;">
-            <input id="editPicPerbaikanOther" type="text" placeholder="Ketik nama PIC perbaikan" />
+          <div id="picPerbaikanOtherWrap" style="display:none;margin-top:8px;">
+            <input id="fuPicPerbaikanOther" type="text" placeholder="Ketik nama PIC perbaikan" />
           </div>
         </div>
 
         <div class="field">
-          <label>Tanggal Perbaikan</label>
-          <input id="editTanggal" type="text" readonly />
-          <div class="hint">Tanggal asli terkunci dan tidak berubah saat data diedit.</div>
+          <label>Tanggal Perbaikan <span class="req">*</span></label>
+          <input id="fuTanggal" type="text" readonly />
+          <div id="fuTanggalHint" class="hint">Terisi otomatis sesuai tanggal hari ini (WIB) saat perbaikan disimpan.</div>
         </div>
 
-        <button type="submit" id="btnSubmitEdit" class="btn btn-primary">Simpan Perubahan</button>
+        <button type="submit" id="btnSubmitFollowup" class="btn btn-primary">Simpan Perbaikan</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFIKASI ADMIN UNTUK TAB INPUT -->
+  <div id="inputAuthModal" class="overlay" onclick="if(event.target===this) closeModal('inputAuthModal')">
+    <div class="modal-sheet" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="modal-title">Akses Input (Admin)</h3>
+        <button type="button" class="close-btn" onclick="closeModal('inputAuthModal')">×</button>
+      </div>
+      <p style="font-size:13.5px;margin:0 0 12px;">Penginputan temuan baru dikunci. Masukkan <strong>ADMIN PIN</strong> untuk membuka formulir <strong>Input</strong>.</p>
+      <form onsubmit="handleInputAuthSubmit(event)">
+        <div class="field">
+          <label>ADMIN PIN <span class="req">*</span></label>
+          <input id="inputAdminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan ADMIN PIN" autocomplete="new-password" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('inputAuthModal')">Batal</button>
+          <button type="submit" id="btnVerifyInputAdmin" class="btn btn-primary">Buka Input</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFIKASI ADMIN UNTUK EDIT TEMUAN COMPLETE -->
+  <div id="followupAuthModal" class="overlay" onclick="if(event.target===this) closeModal('followupAuthModal')">
+    <div class="modal-sheet" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 class="modal-title">Akses Edit (Admin)</h3>
+        <button type="button" class="close-btn" onclick="closeModal('followupAuthModal')">×</button>
+      </div>
+      <p style="font-size:13.5px;margin:0 0 12px;">Temuan <strong id="fuAuthTargetId"></strong> sudah berstatus <strong>Complete</strong>. Masukkan <strong>ADMIN PIN</strong> untuk mengubah perbaikannya.</p>
+      <form onsubmit="handleFollowupAuthSubmit(event)">
+        <div class="field">
+          <label>ADMIN PIN <span class="req">*</span></label>
+          <input id="fuAdminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan ADMIN PIN" autocomplete="new-password" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('followupAuthModal')">Batal</button>
+          <button type="submit" id="btnVerifyFollowupAdmin" class="btn btn-primary">Lanjut Edit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div id="detailModal" class="overlay" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Detail Temuan</h3>
+          <span id="detIdBadge" class="id-tag"></span>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div id="detailContent" class="detail-grid"></div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <button type="button" id="detFollowupBtn" class="btn btn-primary">Perbaiki / Update Status</button>
+        <button type="button" id="detDeleteBtn" class="btn btn-danger-outline" style="display:none;">Hapus Temuan (Admin)</button>
+      </div>
     </div>
   </div>
 
@@ -961,14 +1073,14 @@
   <div id="deleteModal" class="overlay" onclick="if(event.target===this) closeModal('deleteModal')">
     <div class="modal-sheet" style="max-width:420px;">
       <div class="modal-head">
-        <h3 class="modal-title" style="color:var(--danger);">Hapus Laporan OTS</h3>
+        <h3 class="modal-title" style="color:var(--danger);">Hapus Temuan</h3>
         <button type="button" class="close-btn" onclick="closeModal('deleteModal')">×</button>
       </div>
-      <p style="font-size:13.5px;margin:0 0 12px;">Laporan <strong id="delTargetId"></strong> akan dihapus dari tab <strong>Data</strong> dan kedua fotonya dipindahkan ke Sampah Google Drive.</p>
+      <p style="font-size:13.5px;margin:0 0 12px;">Temuan <strong id="delTargetId"></strong> akan dihapus dari tab <strong>Data</strong> dan fotonya dipindahkan ke Sampah Google Drive.</p>
       <form onsubmit="handleDeleteSubmit(event)">
         <div class="field">
           <label>ADMIN PIN <span class="req">*</span></label>
-          <input id="delAdminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan ADMIN PIN" autocomplete="off" />
+          <input id="delAdminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan ADMIN PIN" autocomplete="new-password" />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('deleteModal')">Batal</button>
@@ -986,10 +1098,10 @@
         <button type="button" class="close-btn" onclick="closeModal('iosInstallModal')">×</button>
       </div>
       <ol style="font-size:13.5px;padding-left:18px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px;">
-        <li>Pastikan halaman terbuka di aplikasi <strong>Safari</strong>.</li>
+        <li>Pastikan halaman terbuka di aplikasi <strong>Safari</strong> (bukan di dalam browser WhatsApp).</li>
         <li>Ketuk ikon <strong>Bagikan</strong> (kotak dengan panah ke atas).</li>
         <li>Gulir lalu pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
-        <li>Ketuk <strong>Tambah</strong> supaya aplikasi bisa dibuka layar penuh.</li>
+        <li>Ketuk <strong>Tambah</strong>. Setelah itu, aplikasi akan terbuka layar penuh dari layar utama iPhone.</li>
       </ol>
       <button type="button" class="btn btn-primary" onclick="closeModal('iosInstallModal')">Mengerti</button>
     </div>
@@ -998,10 +1110,10 @@
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="list" onclick="switchTab('list')">
-      <span class="ico">📋</span><span>List Koreksi</span>
+      <span class="ico">📋</span><span>List Temuan</span>
     </button>
     <button type="button" class="nav-btn" data-tab="input" onclick="switchTab('input')">
-      <span class="ico">➕</span><span>Input OTS</span>
+      <span class="ico">➕</span><span>Input</span>
     </button>
     <button type="button" class="nav-btn" data-tab="dash" onclick="switchTab('dash')">
       <span class="ico">📊</span><span>Dashboard</span>
@@ -1016,19 +1128,12 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxjr5B9F5ebfGHrQIlGZ7Bdz_bR3zN93t_JlzoPDcG9NpYxMC6bYU9COkRYs4zqa09d/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycby6ytdEZXAe1VfTPwmV8NzRf6f3wQ5YsvmnbzyYOpDHwcurJyuCJdfaGHtXHsPdy7E/exec';
 
-    const PIN_STORAGE_KEY = 'volac_ots_pin_v1';
-    const DISMISS_INSTALL_KEY = 'volac_ots_install_dismissed_v1';
+    const PIN_STORAGE_KEY = 'volac_safety_obs_pin_v1';
+    const DISMISS_INSTALL_KEY = 'volac_install_dismissed_v1';
     const MONTH_NAMES_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    const AVATAR_COLORS = ['#047857', '#0369a1', '#7c3aed', '#b45309', '#be123c', '#0f766e', '#4338ca', '#0e7490'];
-
-    const PHOTO_UI = {
-      temuan: { key: 'temuanPhoto', wrap: 'temuanPreviewWrap', img: 'temuanPreviewImg', txt: 'temuanSizeTxt' },
-      perbaikan: { key: 'perbaikanPhoto', wrap: 'perbaikanPreviewWrap', img: 'perbaikanPreviewImg', txt: 'perbaikanSizeTxt' },
-      editTemuan: { key: 'editTemuanPhoto', wrap: 'editTemuanPreviewWrap', img: 'editTemuanPreviewImg', txt: 'editTemuanSizeTxt' },
-      editPerbaikan: { key: 'editPerbaikanPhoto', wrap: 'editPerbaikanPreviewWrap', img: 'editPerbaikanPreviewImg', txt: 'editPerbaikanSizeTxt' }
-    };
+    const AVATAR_COLORS = ['#0f766e', '#0369a1', '#7c3aed', '#b45309', '#be123c', '#15803d', '#4338ca', '#0e7490'];
 
     let deferredPrompt = null;
     const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
@@ -1038,7 +1143,7 @@
       e.preventDefault();
       deferredPrompt = e;
       if (!isStandalone && !sessionStorage.getItem(DISMISS_INSTALL_KEY)) {
-        document.getElementById('installBannerText').textContent = 'Pasang Volac OTS ke HP biar tampil layar penuh.';
+        document.getElementById('installBannerText').textContent = 'Pasang Volac Safety Observation ke HP biar tampil layar penuh.';
         document.getElementById('installActionBtn').textContent = 'Instal';
         document.getElementById('installBanner').classList.add('show');
       }
@@ -1054,33 +1159,45 @@
       pin: '',
       requiresPin: true,
       hasAdminPin: false,
-      appName: 'Volac Safety OTS',
+      appName: 'Volac Safety Observation',
       todayIso: '',
       todayDisplay: '',
       currentMonthKey: '',
       kawasanList: [],
       kawasanMap: {},
+      observerList: [],
       picList: [],
       picPhotoMap: {},
       items: [],
+      filterStatus: 'ALL',
       ratingSafety: 0,
-      editRatingSafety: 0,
+      ratingPrioritas: 0,
       temuanPhoto: null,
       perbaikanPhoto: null,
-      editTemuanPhoto: null,
-      editPerbaikanPhoto: null,
-      pendingEditId: null,
-      editAdminPin: '',
+      inputAdminPin: '',
+      inputVerified: false,
+      pendingFollowupId: null,
+      followupAdminPin: '',
+      editingIsComplete: false,
+      editingHasExistingPhoto: false,
       editingId: null,
       deletingId: null,
       picDashMonthInit: false,
+      picCustomStart: '',
+      picCustomEnd: '',
+      kawDashMonthInit: false,
+      kawCustomStart: '',
+      kawCustomEnd: '',
+      kawSortOrder: 'DESC',
       activePicKey: null,
-      picModalMonth: 'ALL'
+      picModalMonth: 'ALL',
+      picModalCustomStart: '',
+      picModalCustomEnd: ''
     };
 
     document.addEventListener('DOMContentLoaded', function () {
       renderStarControl('starsSafety', 'ratingSafety');
-      renderStarControl('editStarsSafety', 'editRatingSafety');
+      renderStarControl('starsPrioritas', 'ratingPrioritas');
 
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
@@ -1122,7 +1239,7 @@
       try {
         return JSON.parse(txt);
       } catch (e) {
-        throw new Error('Respon server bukan JSON. Pastikan Kode.gs sudah diperbarui dan deploy diatur ke "Siapa saja".');
+        throw new Error('Respon server bukan JSON. Pastikan Kode.gs sudah punya doPost dan deploy diatur ke publik (Versi baru).');
       }
     }
 
@@ -1169,10 +1286,15 @@
     function resetPin() {
       localStorage.removeItem(PIN_STORAGE_KEY);
       state.pin = '';
-      state.pendingEditId = null;
-      state.editAdminPin = '';
+      state.inputAdminPin = '';
+      state.inputVerified = false;
+      state.pendingFollowupId = null;
+      state.followupAdminPin = '';
+      state.editingIsComplete = false;
+      state.editingHasExistingPhoto = false;
       state.editingId = null;
       state.items = [];
+      switchTab('list');
       showPinScreen('');
     }
 
@@ -1223,6 +1345,7 @@
           state.kawasanList = res.kawasanList || [];
           state.kawasanMap = {};
           state.kawasanList.forEach(function (k) { state.kawasanMap[k.kawasan] = k.pic; });
+          state.observerList = res.observerList || [];
           state.picList = res.picList || [];
           state.picPhotoMap = {};
           state.picList.forEach(function (p) {
@@ -1231,10 +1354,9 @@
           state.items = res.items || [];
 
           document.getElementById('inTanggal').value = state.todayDisplay;
-          document.getElementById('headerSub').textContent = state.items.length + ' total koreksi • Update ' + state.todayDisplay;
+          document.getElementById('headerSub').textContent = state.items.length + ' total temuan • Update ' + state.todayDisplay;
 
           populateDropdowns();
-          populateListMonthDropdown();
           applyFilters();
           renderDashboard();
 
@@ -1250,22 +1372,14 @@
     }
 
     function populateDropdowns() {
-      const kawOptions = '<option value="">-- Pilih Kawasan --</option>' +
+      const selKaw = document.getElementById('inKawasan');
+      const curKaw = selKaw.value;
+      selKaw.innerHTML = '<option value="">-- Pilih Kawasan --</option>' +
         state.kawasanList.map(function (k) {
           return '<option value="' + esc(k.kawasan) + '">' + esc(k.kawasan) + '</option>';
         }).join('');
-
-      const inKaw = document.getElementById('inKawasan');
-      const curInKaw = inKaw.value;
-      inKaw.innerHTML = kawOptions;
-      inKaw.value = curInKaw;
-      onKawasanChange('in');
-
-      const editKaw = document.getElementById('editKawasan');
-      const curEditKaw = editKaw.value;
-      editKaw.innerHTML = kawOptions;
-      editKaw.value = curEditKaw;
-      onKawasanChange('edit');
+      selKaw.value = curKaw;
+      onKawasanChange();
 
       const fltKaw = document.getElementById('filterKawasan');
       const curFlt = fltKaw.value || 'ALL';
@@ -1275,60 +1389,99 @@
         }).join('');
       fltKaw.value = curFlt;
 
-      const picOptions = '<option value="">-- Pilih PIC Perbaikan --</option>' +
+      const selObs = document.getElementById('inObserverSel');
+      const curObs = selObs.value;
+      selObs.innerHTML = '<option value="">-- Pilih Observer --</option>' +
+        state.observerList.map(function (n) {
+          return '<option value="' + esc(n) + '">' + esc(n) + '</option>';
+        }).join('') +
+        '<option value="__OTHER__">+ Lainnya (ketik nama manual)</option>';
+      selObs.value = curObs;
+      onObserverChange();
+
+      const selPic = document.getElementById('fuPicPerbaikanSel');
+      const curPic = selPic.value;
+      selPic.innerHTML = '<option value="">-- Pilih PIC Perbaikan --</option>' +
         state.picList.map(function (p) {
           return '<option value="' + esc(p.nama) + '">' + esc(p.nama) + '</option>';
         }).join('') +
         '<option value="__OTHER__">+ Lainnya (ketik nama manual)</option>';
-
-      const inPic = document.getElementById('inPicPerbaikanSel');
-      const curInPic = inPic.value;
-      inPic.innerHTML = picOptions;
-      inPic.value = curInPic;
-      onPicChange('in');
-
-      const editPic = document.getElementById('editPicPerbaikanSel');
-      const curEditPic = editPic.value;
-      editPic.innerHTML = picOptions;
-      editPic.value = curEditPic;
-      onPicChange('edit');
+      selPic.value = curPic;
+      onPicPerbaikanChange();
     }
 
-    function populateListMonthDropdown() {
-      const sel = document.getElementById('filterMonth');
-      const prev = sel.value || 'ALL';
-      const set = {};
-      if (state.currentMonthKey) set[state.currentMonthKey] = true;
-      state.items.forEach(function (it) {
-        const mk = getRepairMonthKey(it);
-        if (mk) set[mk] = true;
-      });
-      const keys = Object.keys(set).sort().reverse();
-      sel.innerHTML = '<option value="ALL">Semua Bulan</option>' +
-        keys.map(function (k) {
-          return '<option value="' + esc(k) + '">' + esc(formatMonthLabel(k)) + '</option>';
-        }).join('');
-      sel.value = (prev === 'ALL' || set[prev]) ? prev : 'ALL';
+    function onKawasanChange() {
+      const k = document.getElementById('inKawasan').value;
+      document.getElementById('inPicZona').value = state.kawasanMap[k] || '';
     }
 
-    function onKawasanChange(prefix) {
-      const k = document.getElementById(prefix + 'Kawasan').value;
-      document.getElementById(prefix + 'PicZona').value = state.kawasanMap[k] || '';
+    function onObserverChange() {
+      const isOther = document.getElementById('inObserverSel').value === '__OTHER__';
+      document.getElementById('obsOtherWrap').style.display = isOther ? 'block' : 'none';
+      document.getElementById('inObserverOther').required = isOther;
     }
 
-    function onPicChange(prefix) {
-      const isOther = document.getElementById(prefix + 'PicPerbaikanSel').value === '__OTHER__';
-      document.getElementById(prefix + 'PicOtherWrap').style.display = isOther ? 'block' : 'none';
-      document.getElementById(prefix + 'PicPerbaikanOther').required = isOther;
+    function onPicPerbaikanChange() {
+      const isOther = document.getElementById('fuPicPerbaikanSel').value === '__OTHER__';
+      document.getElementById('picPerbaikanOtherWrap').style.display = isOther ? 'block' : 'none';
+      document.getElementById('fuPicPerbaikanOther').required = isOther;
     }
 
+    /* ============ NAV & ADMIN GATE TAB INPUT ============ */
     function switchTab(name) {
+      if (name === 'input' && !state.inputVerified) {
+        openInputAuthModal();
+        return;
+      }
+      if (name !== 'input') {
+        state.inputAdminPin = '';
+        state.inputVerified = false;
+      }
       document.querySelectorAll('.tab-pane').forEach(function (el) { el.classList.remove('active'); });
       document.getElementById('tab-' + name).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(function (btn) {
         btn.classList.toggle('active', btn.dataset.tab === name);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openInputAuthModal() {
+      if (!state.hasAdminPin) {
+        showToast('Fitur input terkunci. Tambahkan baris ADMIN_PIN di tab Pengaturan.', 'err');
+        return;
+      }
+      document.getElementById('inputAdminPinInput').value = '';
+      document.getElementById('inputAuthModal').classList.add('show');
+      setTimeout(function () { document.getElementById('inputAdminPinInput').focus(); }, 100);
+    }
+
+    function handleInputAuthSubmit(e) {
+      e.preventDefault();
+      const adminPin = document.getElementById('inputAdminPinInput').value.trim();
+      if (!adminPin) return;
+
+      const btn = document.getElementById('btnVerifyInputAdmin');
+      btn.disabled = true;
+      setLoading(true, 'Memverifikasi ADMIN PIN...');
+
+      callApi('verifyAdminPin', { pin: state.pin, adminPin: adminPin, purpose: 'input temuan baru' })
+        .then(function (res) {
+          btn.disabled = false;
+          setLoading(false);
+          if (!res || !res.ok) {
+            showToast((res && res.message) || 'ADMIN PIN tidak sesuai.', 'err');
+            return;
+          }
+          state.inputAdminPin = adminPin;
+          state.inputVerified = true;
+          closeModal('inputAuthModal');
+          switchTab('input');
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          setLoading(false);
+          showToast('Error jaringan: ' + (err.message || err), 'err');
+        });
     }
 
     /* ============ STAR RATING ============ */
@@ -1362,17 +1515,21 @@
         return;
       }
 
-      const ui = PHOTO_UI[kind];
-      if (!ui) return;
-
       setLoading(true, 'Mengompres foto...');
       compressImage(file)
         .then(function (result) {
           setLoading(false);
-          state[ui.key] = result;
-          document.getElementById(ui.img).src = result.dataUrl;
-          document.getElementById(ui.txt).textContent = 'Siap kirim • ~' + result.sizeKb + ' KB';
-          document.getElementById(ui.wrap).style.display = 'block';
+          if (kind === 'temuan') {
+            state.temuanPhoto = result;
+            document.getElementById('temuanPreviewImg').src = result.dataUrl;
+            document.getElementById('temuanSizeTxt').textContent = 'Siap kirim • ~' + result.sizeKb + ' KB';
+            document.getElementById('temuanPreviewWrap').style.display = 'block';
+          } else {
+            state.perbaikanPhoto = result;
+            document.getElementById('perbaikanPreviewImg').src = result.dataUrl;
+            document.getElementById('perbaikanSizeTxt').textContent = 'Siap kirim • ~' + result.sizeKb + ' KB';
+            document.getElementById('perbaikanPreviewWrap').style.display = 'block';
+          }
         })
         .catch(function () {
           setLoading(false);
@@ -1388,7 +1545,7 @@
           const img = new Image();
           img.onerror = reject;
           img.onload = function () {
-            const MAX_DIM = 1280;
+            const MAX_DIM = 1400;
             let w = img.width;
             let h = img.height;
             if (w > MAX_DIM || h > MAX_DIM) {
@@ -1403,10 +1560,10 @@
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
 
-            let dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.8);
             let approxBytes = Math.round((dataUrl.length - 23) * 0.75);
-            if (approxBytes > 800000) {
-              dataUrl = canvas.toDataURL('image/jpeg', 0.58);
+            if (approxBytes > 1200000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.6);
               approxBytes = Math.round((dataUrl.length - 23) * 0.75);
             }
             resolve({
@@ -1422,60 +1579,81 @@
     }
 
     function clearPhoto(kind) {
-      const ui = PHOTO_UI[kind];
-      if (!ui) return;
-      state[ui.key] = null;
-      document.getElementById(ui.wrap).style.display = 'none';
-      document.getElementById(ui.img).src = '';
+      if (kind === 'temuan') {
+        state.temuanPhoto = null;
+        document.getElementById('temuanPreviewWrap').style.display = 'none';
+        document.getElementById('temuanPreviewImg').src = '';
+      } else {
+        state.perbaikanPhoto = null;
+        document.getElementById('perbaikanPreviewWrap').style.display = 'none';
+        document.getElementById('perbaikanPreviewImg').src = '';
+      }
     }
 
-    /* ============ SUBMIT OTS ============ */
-    function handleOtsSubmit(e) {
+    /* ============ SUBMIT FINDING ============ */
+    function handleFindingSubmit(e) {
       e.preventDefault();
-      if (!state.temuanPhoto) { showToast('Bukti Temuan (foto sebelum) wajib diambil dulu.', 'err'); return; }
+      if (!state.inputAdminPin || !state.inputVerified) {
+        switchTab('list');
+        openInputAuthModal();
+        showToast('Sesi admin Input berakhir. Masukkan ulang ADMIN PIN.', 'err');
+        return;
+      }
+      if (!state.temuanPhoto) { showToast('Foto Bukti Temuan wajib diambil dulu.', 'err'); return; }
       if (!state.ratingSafety) { showToast('Pilih rating Kondisi Safety (1–5 bintang).', 'err'); return; }
-      if (!state.perbaikanPhoto) { showToast('Bukti Perbaikan (foto sesudah) wajib diambil dulu.', 'err'); return; }
+      if (!state.ratingPrioritas) { showToast('Pilih rating Prioritas Penyelesaian (1–5 bintang).', 'err'); return; }
 
-      const selPic = document.getElementById('inPicPerbaikanSel').value;
-      const picPerbaikan = selPic === '__OTHER__'
-        ? document.getElementById('inPicPerbaikanOther').value.trim()
-        : selPic;
-      if (!picPerbaikan) { showToast('PIC Perbaikan wajib dipilih atau diisi.', 'err'); return; }
+      const selObs = document.getElementById('inObserverSel').value;
+      const observer = selObs === '__OTHER__'
+        ? document.getElementById('inObserverOther').value.trim()
+        : selObs;
+
+      if (!observer) { showToast('Nama Observer wajib diisi.', 'err'); return; }
 
       const payload = {
         pin: state.pin,
+        adminPin: state.inputAdminPin,
         kawasan: document.getElementById('inKawasan').value,
         picZona: document.getElementById('inPicZona').value,
-        deskripsiTemuan: document.getElementById('inDeskripsiTemuan').value.trim(),
+        deskripsiTemuan: document.getElementById('inDeskripsi').value.trim(),
+        namaObserver: observer,
         kondisiSafety: state.ratingSafety,
-        deskripsiPerbaikan: document.getElementById('inDeskripsiPerbaikan').value.trim(),
-        picPerbaikan: picPerbaikan,
-        fotoTemuanBase64: state.temuanPhoto.dataUrl,
-        fotoTemuanMime: state.temuanPhoto.mime,
-        fotoPerbaikanBase64: state.perbaikanPhoto.dataUrl,
-        fotoPerbaikanMime: state.perbaikanPhoto.mime
+        prioritas: state.ratingPrioritas,
+        status: document.getElementById('inStatus').value,
+        fotoBase64: state.temuanPhoto.dataUrl,
+        fotoMime: state.temuanPhoto.mime
       };
 
-      const btn = document.getElementById('btnSubmitOts');
+      const btn = document.getElementById('btnSubmitFinding');
       btn.disabled = true;
-      setLoading(true, 'Mengunggah 2 foto & menyimpan laporan...');
+      setLoading(true, 'Menyimpan foto & laporan...');
 
-      callApi('submitOtsc', payload)
+      callApi('submitFinding', payload)
         .then(function (res) {
           btn.disabled = false;
           setLoading(false);
           if (!res || !res.ok) {
-            showToast((res && res.message) || 'Gagal menyimpan.', 'err');
+            const msg = (res && res.message) || 'Gagal menyimpan.';
+            showToast(msg, 'err');
+            if (/ADMIN PIN/i.test(msg)) {
+              state.inputAdminPin = '';
+              state.inputVerified = false;
+              switchTab('list');
+              openInputAuthModal();
+            }
             return;
           }
-          showToast(res.message || 'Laporan OTS tersimpan.', 'ok');
-          document.getElementById('otsForm').reset();
+          showToast(res.message || 'Temuan tersimpan.', 'ok');
+          document.getElementById('findingForm').reset();
           clearPhoto('temuan');
-          clearPhoto('perbaikan');
           setStar('starsSafety', 'ratingSafety', 0);
+          setStar('starsPrioritas', 'ratingPrioritas', 0);
           document.getElementById('inTanggal').value = state.todayDisplay;
-          document.getElementById('inPicOtherWrap').style.display = 'none';
+          document.getElementById('obsOtherWrap').style.display = 'none';
           document.getElementById('inPicZona').value = '';
+          // Bersihkan sesi ADMIN PIN otomatis setelah kirim
+          state.inputAdminPin = '';
+          state.inputVerified = false;
           loadData(state.pin, 'refresh');
           switchTab('list');
         })
@@ -1487,22 +1665,35 @@
     }
 
     /* ============ LIST & FILTERS ============ */
+    function setStatusFilter(st) {
+      state.filterStatus = st;
+      document.querySelectorAll('#statusChips .chip').forEach(function (c) {
+        c.classList.toggle('active', c.dataset.st === st);
+      });
+      applyFilters();
+    }
+
     function applyFilters() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const kaw = document.getElementById('filterKawasan').value;
-      const mon = document.getElementById('filterMonth').value;
 
       const filtered = state.items.filter(function (it) {
+        if (state.filterStatus !== 'ALL' && it.status !== state.filterStatus) return false;
         if (kaw !== 'ALL' && it.kawasan !== kaw) return false;
-        if (mon !== 'ALL' && getRepairMonthKey(it) !== mon) return false;
         if (q) {
-          const hay = [it.id, it.kawasan, it.picZona, it.deskripsiTemuan, it.deskripsiPerbaikan, it.picPerbaikan].join(' ').toLowerCase();
+          const hay = [it.id, it.kawasan, it.picZona, it.deskripsiTemuan, it.namaObserver, it.picPerbaikan].join(' ').toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
       });
 
       renderCards(filtered);
+    }
+
+    function statusClass(st) {
+      if (st === 'Complete') return 'st-done';
+      if (st === 'In Progress') return 'st-prog';
+      return 'st-non';
     }
 
     function imgFallbackAttrs(fileId, width) {
@@ -1536,117 +1727,90 @@
     function renderCards(list) {
       const wrap = document.getElementById('cardsWrap');
       if (!list.length) {
-        wrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Belum ada data koreksi yang cocok dengan filter ini.</div>';
+        wrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Belum ada data temuan yang cocok dengan filter ini.</div>';
         return;
       }
 
       wrap.innerHTML = list.map(function (it) {
-        const bThumb = safeUrl(it.buktiTemuanThumb) || '';
-        const aThumb = safeUrl(it.buktiPerbaikanThumb) || '';
-        const actionsHtml = state.hasAdminPin
-          ? '<div class="ots-actions">' +
-              '<button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditAuth(\'' + escAttr(it.id) + '\')">Edit (Admin)</button>' +
-              '<button type="button" class="btn btn-primary btn-sm" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">Detail</button>' +
-            '</div>'
-          : '<div class="ots-actions single">' +
-              '<button type="button" class="btn btn-primary btn-sm" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">Detail</button>' +
-            '</div>';
+        const thumb = safeUrl(it.buktiTemuanThumb) || '';
+        const picFixCls = it.status === 'Complete'
+          ? 'obs-pic-fix is-done'
+          : (it.status === 'In Progress' ? 'obs-pic-fix is-prog' : 'obs-pic-fix');
+        const picFixHtml = it.picPerbaikan
+          ? '<div class="' + picFixCls + '"><strong>PIC Perbaikan:</strong> ' + esc(it.picPerbaikan) + (it.tanggalPerbaikan ? ' • ' + esc(it.tanggalPerbaikan) : '') + '</div>'
+          : '';
+
+        let fixBtnHtml;
+        if (it.status === 'Complete') {
+          fixBtnHtml = state.hasAdminPin
+            ? '<button type="button" class="btn btn-outline btn-sm" onclick="requestFollowup(\'' + escAttr(it.id) + '\')">Perbaiki (Admin)</button>'
+            : '<button type="button" class="btn btn-outline btn-sm" disabled>Terkunci (Complete)</button>';
+        } else {
+          fixBtnHtml = '<button type="button" class="btn btn-primary btn-sm" onclick="requestFollowup(\'' + escAttr(it.id) + '\')">Perbaiki</button>';
+        }
 
         return (
-          '<article class="ots-card">' +
-            '<div class="pair-img-wrap" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">' +
-              '<div class="pair-img-box">' +
-                '<img src="' + esc(bThumb) + '" alt="Sebelum" loading="lazy"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
-                '<span class="img-tag">Sebelum</span>' +
-              '</div>' +
-              '<div class="pair-img-box">' +
-                '<img src="' + esc(aThumb) + '" alt="Sesudah" loading="lazy"' + imgFallbackAttrs(it.buktiPerbaikanId, 'w1000') + ' />' +
-                '<span class="img-tag after">Sesudah</span>' +
-              '</div>' +
+          '<article class="obs-card">' +
+            '<div class="obs-img-wrap" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">' +
+              '<img src="' + esc(thumb) + '" alt="' + esc(it.kawasan) + '" loading="lazy"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
+              '<span class="status-badge ' + statusClass(it.status) + '">' + esc(it.status) + '</span>' +
             '</div>' +
-            '<div class="ots-body">' +
-              '<div class="ots-top">' +
-                '<div class="ots-kawasan">' + esc(it.kawasan || '-') + '</div>' +
-                '<div class="ots-date">' + esc(it.tanggalPerbaikan || '-') + '</div>' +
+            '<div class="obs-body">' +
+              '<div class="obs-top">' +
+                '<div class="obs-kawasan">' + esc(it.kawasan || '-') + '</div>' +
+                '<div class="obs-date">' + esc(it.tanggalObservasi || '-') + '</div>' +
               '</div>' +
-              '<div class="ots-block"><strong>Temuan:</strong> ' + esc(it.deskripsiTemuan || '-') + '</div>' +
-              '<div class="ots-block"><strong>Perbaikan:</strong> ' + esc(it.deskripsiPerbaikan || '-') + '</div>' +
-              '<div class="ots-meta">' +
-                '<div><strong>PIC Zona:</strong> ' + esc(it.picZona || '-') + ' • Safety ' + it.kondisiSafety + '★</div>' +
-                '<div class="ots-pic-fix"><strong>PIC Perbaikan:</strong> ' + esc(it.picPerbaikan || '-') + '</div>' +
+              '<div class="obs-desc">' + esc(it.deskripsiTemuan || '-') + '</div>' +
+              '<div class="obs-meta">' +
+                '<div><strong>PIC Zona:</strong> ' + esc(it.picZona || '-') + '</div>' +
+                '<div><strong>Observer:</strong> ' + esc(it.namaObserver || '-') + ' • Safety ' + it.kondisiSafety + '★ • Prioritas ' + it.prioritas + '★</div>' +
+                picFixHtml +
               '</div>' +
-              actionsHtml +
+              '<div class="obs-actions">' +
+                fixBtnHtml +
+                '<button type="button" class="btn btn-outline btn-sm" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">Detail</button>' +
+              '</div>' +
             '</div>' +
           '</article>'
         );
       }).join('');
     }
 
-    /* ============ DETAIL, EDIT (ADMIN) & HAPUS (ADMIN) ============ */
-    function openDetailModal(id) {
+    /* ============ FOLLOW-UP MODAL (ADMIN GATE KHUSUS COMPLETE) ============ */
+    function requestFollowup(id) {
       const it = state.items.find(function (x) { return x.id === id; });
       if (!it) return;
 
-      document.getElementById('detIdBadge').textContent = it.id;
-
-      let html =
-        '<div style="font-weight:700;font-size:13px;color:var(--muted);">Foto Sebelum (Temuan)</div>' +
-        '<img class="detail-img" src="' + esc(safeUrl(it.buktiTemuanThumb)) + '" alt="Bukti Temuan"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
-        (safeUrl(it.buktiTemuanView) ? '<a href="' + esc(safeUrl(it.buktiTemuanView)) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--primary);font-weight:600;">↗ Buka foto sebelum ukuran penuh</a>' : '') +
-        '<div style="font-weight:700;font-size:13px;color:var(--primary-dark);margin-top:6px;">Foto Sesudah (Perbaikan)</div>' +
-        '<img class="detail-img" src="' + esc(safeUrl(it.buktiPerbaikanThumb)) + '" alt="Bukti Perbaikan"' + imgFallbackAttrs(it.buktiPerbaikanId, 'w1000') + ' />' +
-        (safeUrl(it.buktiPerbaikanView) ? '<a href="' + esc(safeUrl(it.buktiPerbaikanView)) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--primary);font-weight:600;">↗ Buka foto sesudah ukuran penuh</a>' : '') +
-        rowHtml('Kawasan', it.kawasan) +
-        rowHtml('PIC Kawasan/Zona', it.picZona) +
-        rowHtml('Deskripsi Temuan', it.deskripsiTemuan) +
-        rowHtml('Kondisi Safety', it.kondisiSafety + ' ★') +
-        rowHtml('Deskripsi Perbaikan', it.deskripsiPerbaikan) +
-        rowHtml('PIC Perbaikan', it.picPerbaikan) +
-        rowHtml('Tanggal Perbaikan', it.tanggalPerbaikan) +
-        rowHtml('Waktu Input', it.waktuInput) +
-        rowHtml('Terakhir Update', it.waktuUpdate);
-
-      document.getElementById('detailContent').innerHTML = html;
-
-      const editBtn = document.getElementById('detEditBtn');
-      const delBtn = document.getElementById('detDeleteBtn');
-      if (state.hasAdminPin) {
-        editBtn.style.display = 'inline-flex';
-        editBtn.onclick = function () { openAdminEditAuth(it.id); };
-        delBtn.style.display = 'inline-flex';
-        delBtn.onclick = function () { openDeleteModal(it.id); };
-      } else {
-        editBtn.style.display = 'none';
-        delBtn.style.display = 'none';
-      }
-
-      document.getElementById('detailModal').classList.add('show');
-    }
-
-    function openAdminEditAuth(id) {
-      if (!state.hasAdminPin) {
-        showToast('Fitur edit belum aktif. Tambahkan ADMIN_PIN di tab Pengaturan.', 'err');
+      if (it.status === 'Complete') {
+        if (!state.hasAdminPin) {
+          showToast('Temuan Complete terkunci. Tambahkan ADMIN_PIN di tab Pengaturan untuk mengedit.', 'err');
+          return;
+        }
+        state.pendingFollowupId = it.id;
+        document.getElementById('fuAuthTargetId').textContent = it.id;
+        document.getElementById('fuAdminPinInput').value = '';
+        document.getElementById('followupAuthModal').classList.add('show');
+        setTimeout(function () { document.getElementById('fuAdminPinInput').focus(); }, 100);
         return;
       }
-      state.pendingEditId = id;
-      document.getElementById('editAuthTargetId').textContent = id;
-      document.getElementById('editAdminPinInput').value = '';
-      document.getElementById('editAuthModal').classList.add('show');
-      setTimeout(function () { document.getElementById('editAdminPinInput').focus(); }, 100);
+
+      state.followupAdminPin = '';
+      state.editingIsComplete = false;
+      openFollowupModal(it.id);
     }
 
-    function handleEditAuthSubmit(e) {
+    function handleFollowupAuthSubmit(e) {
       e.preventDefault();
-      const targetId = state.pendingEditId;
+      const targetId = state.pendingFollowupId;
       if (!targetId) return;
-      const adminPin = document.getElementById('editAdminPinInput').value.trim();
+      const adminPin = document.getElementById('fuAdminPinInput').value.trim();
       if (!adminPin) return;
 
-      const btn = document.getElementById('btnVerifyEditAdmin');
+      const btn = document.getElementById('btnVerifyFollowupAdmin');
       btn.disabled = true;
       setLoading(true, 'Memverifikasi ADMIN PIN...');
 
-      callApi('verifyAdminPin', { pin: state.pin, adminPin: adminPin })
+      callApi('verifyAdminPin', { pin: state.pin, adminPin: adminPin, purpose: 'edit temuan Complete' })
         .then(function (res) {
           btn.disabled = false;
           setLoading(false);
@@ -1654,9 +1818,10 @@
             showToast((res && res.message) || 'ADMIN PIN tidak sesuai.', 'err');
             return;
           }
-          state.editAdminPin = adminPin;
-          closeModal('editAuthModal');
-          openEditModal(targetId);
+          state.followupAdminPin = adminPin;
+          state.editingIsComplete = true;
+          closeModal('followupAuthModal');
+          openFollowupModal(targetId);
         })
         .catch(function (err) {
           btn.disabled = false;
@@ -1665,22 +1830,24 @@
         });
     }
 
-    function openEditModal(id) {
+    function openFollowupModal(id) {
       const it = state.items.find(function (x) { return x.id === id; });
       if (!it) return;
 
-      state.editingId = it.id;
-      clearPhoto('editTemuan');
-      clearPhoto('editPerbaikan');
-      document.getElementById('editIdBadge').textContent = it.id;
-      document.getElementById('editKawasan').value = it.kawasan || '';
-      onKawasanChange('edit');
-      document.getElementById('editDeskripsiTemuan').value = it.deskripsiTemuan || '';
-      setStar('editStarsSafety', 'editRatingSafety', Number(it.kondisiSafety) || 0);
-      document.getElementById('editDeskripsiPerbaikan').value = it.deskripsiPerbaikan || '';
+      if (it.status === 'Complete' && !state.followupAdminPin) {
+        requestFollowup(it.id);
+        return;
+      }
 
-      const selPic = document.getElementById('editPicPerbaikanSel');
-      const otherPic = document.getElementById('editPicPerbaikanOther');
+      state.editingId = it.id;
+      clearPhoto('perbaikan');
+      document.getElementById('fuIdBadge').textContent = it.id;
+      document.getElementById('fuPicZona').value = it.picZona || '-';
+      document.getElementById('fuStatus').value = it.status || 'Non Progress';
+      document.getElementById('fuDeskripsi').value = it.deskripsiPerbaikan || '';
+
+      const selPic = document.getElementById('fuPicPerbaikanSel');
+      const otherPic = document.getElementById('fuPicPerbaikanOther');
       const existingPic = String(it.picPerbaikan || '').trim();
       otherPic.value = '';
 
@@ -1697,66 +1864,87 @@
       } else {
         selPic.value = '';
       }
-      onPicChange('edit');
+      onPicPerbaikanChange();
 
-      document.getElementById('editTanggal').value = it.tanggalPerbaikan || '-';
+      const fuHint = document.getElementById('fuTanggalHint');
+      if (it.status === 'Complete' && it.tanggalPerbaikan) {
+        document.getElementById('fuTanggal').value = it.tanggalPerbaikan;
+        fuHint.textContent = 'Tanggal perbaikan asli dipertahankan saat admin mengedit temuan Complete.';
+      } else {
+        document.getElementById('fuTanggal').value = state.todayDisplay;
+        if (it.tanggalPerbaikan && it.tanggalPerbaikan !== state.todayDisplay) {
+          fuHint.textContent = 'Otomatis diperbarui ke tanggal hari ini (WIB) saat disimpan. Tanggal sebelumnya: ' + it.tanggalPerbaikan + '.';
+        } else {
+          fuHint.textContent = 'Terisi otomatis sesuai tanggal hari ini (WIB) saat perbaikan disimpan.';
+        }
+      }
+
+      const hasExistingPhoto = !!(it.fotoPerbaikanThumb && String(it.fotoPerbaikanThumb).trim());
+      state.editingHasExistingPhoto = hasExistingPhoto;
+      document.getElementById('perbaikanExistingNote').style.display = hasExistingPhoto ? 'block' : 'none';
+      document.getElementById('perbaikanRequiredNote').style.display = hasExistingPhoto ? 'none' : 'block';
 
       closeModal('detailModal');
-      document.getElementById('editModal').classList.add('show');
+      document.getElementById('followupModal').classList.add('show');
     }
 
-    function handleEditSubmit(e) {
+    function handleFollowupSubmit(e) {
       e.preventDefault();
       if (!state.editingId) return;
-      if (!state.editAdminPin) {
-        closeModal('editModal');
+
+      if (state.editingIsComplete && !state.followupAdminPin) {
+        closeModal('followupModal');
         showToast('Sesi edit berakhir. Masukkan ulang ADMIN PIN.', 'err');
         return;
       }
-      if (!state.editRatingSafety) { showToast('Pilih rating Kondisi Safety (1–5 bintang).', 'err'); return; }
 
-      const selPic = document.getElementById('editPicPerbaikanSel').value;
+      if (!state.perbaikanPhoto && !state.editingHasExistingPhoto) {
+        showToast('Foto Perbaikan wajib diunggah dulu.', 'err');
+        return;
+      }
+
+      const selPic = document.getElementById('fuPicPerbaikanSel').value;
       const picPerbaikan = selPic === '__OTHER__'
-        ? document.getElementById('editPicPerbaikanOther').value.trim()
+        ? document.getElementById('fuPicPerbaikanOther').value.trim()
         : selPic;
-      if (!picPerbaikan) { showToast('PIC Perbaikan wajib dipilih atau diisi.', 'err'); return; }
+
+      if (!picPerbaikan) {
+        showToast('PIC Perbaikan wajib dipilih atau diisi.', 'err');
+        return;
+      }
 
       const payload = {
         pin: state.pin,
-        adminPin: state.editAdminPin,
+        adminPin: state.editingIsComplete ? state.followupAdminPin : '',
         id: state.editingId,
-        kawasan: document.getElementById('editKawasan').value,
-        picZona: document.getElementById('editPicZona').value,
-        deskripsiTemuan: document.getElementById('editDeskripsiTemuan').value.trim(),
-        kondisiSafety: state.editRatingSafety,
-        deskripsiPerbaikan: document.getElementById('editDeskripsiPerbaikan').value.trim(),
+        status: document.getElementById('fuStatus').value,
+        deskripsiPerbaikan: document.getElementById('fuDeskripsi').value.trim(),
         picPerbaikan: picPerbaikan,
-        fotoTemuanBase64: state.editTemuanPhoto ? state.editTemuanPhoto.dataUrl : '',
-        fotoTemuanMime: state.editTemuanPhoto ? state.editTemuanPhoto.mime : '',
-        fotoPerbaikanBase64: state.editPerbaikanPhoto ? state.editPerbaikanPhoto.dataUrl : '',
-        fotoPerbaikanMime: state.editPerbaikanPhoto ? state.editPerbaikanPhoto.mime : ''
+        tanggalPerbaikan: state.todayIso,
+        fotoBase64: state.perbaikanPhoto ? state.perbaikanPhoto.dataUrl : '',
+        fotoMime: state.perbaikanPhoto ? state.perbaikanPhoto.mime : ''
       };
 
-      const btn = document.getElementById('btnSubmitEdit');
+      const btn = document.getElementById('btnSubmitFollowup');
       btn.disabled = true;
-      setLoading(true, 'Menyimpan perubahan...');
+      setLoading(true, 'Menyimpan perbaikan...');
 
-      callApi('updateOtsc', payload)
+      callApi('submitFollowup', payload)
         .then(function (res) {
           btn.disabled = false;
           setLoading(false);
           if (!res || !res.ok) {
-            const msg = (res && res.message) || 'Gagal menyimpan perubahan.';
+            const msg = (res && res.message) || 'Gagal menyimpan perbaikan.';
             showToast(msg, 'err');
             if (/ADMIN PIN/i.test(msg)) {
-              closeModal('editModal');
+              closeModal('followupModal');
+              loadData(state.pin, 'refresh');
             }
             return;
           }
-          showToast(res.message || 'Perubahan tersimpan.', 'ok');
-          closeModal('editModal');
-          clearPhoto('editTemuan');
-          clearPhoto('editPerbaikan');
+          showToast(res.message || 'Perbaikan tersimpan.', 'ok');
+          closeModal('followupModal');
+          clearPhoto('perbaikan');
           loadData(state.pin, 'refresh');
         })
         .catch(function (err) {
@@ -1764,6 +1952,71 @@
           setLoading(false);
           showToast('Error jaringan: ' + (err.message || err), 'err');
         });
+    }
+
+    /* ============ DETAIL & HAPUS MODAL ============ */
+    function openDetailModal(id) {
+      const it = state.items.find(function (x) { return x.id === id; });
+      if (!it) return;
+
+      document.getElementById('detIdBadge').textContent = it.id;
+
+      let html =
+        '<div><span class="badge-inline ' + statusClass(it.status) + '">' + esc(it.status) + '</span></div>' +
+        '<img class="detail-img" src="' + esc(safeUrl(it.buktiTemuanThumb)) + '" alt="Bukti Temuan"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
+        (safeUrl(it.buktiTemuanView) ? '<a href="' + esc(safeUrl(it.buktiTemuanView)) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--primary);font-weight:600;">↗ Buka foto temuan ukuran penuh</a>' : '') +
+        rowHtml('Kawasan', it.kawasan) +
+        rowHtml('PIC Kawasan/Zona', it.picZona) +
+        rowHtml('Tanggal Observasi', it.tanggalObservasi) +
+        rowHtml('Deskripsi Temuan', it.deskripsiTemuan) +
+        rowHtml('Nama Observer', it.namaObserver) +
+        rowHtml('Kondisi Safety / Prioritas', it.kondisiSafety + ' ★ / ' + it.prioritas + ' ★');
+
+      if (it.fotoPerbaikanThumb || it.deskripsiPerbaikan || it.picPerbaikan) {
+        html += '<div style="margin-top:8px;padding-top:10px;border-top:2px solid var(--border);font-weight:700;color:var(--primary-dark);">Tindak Lanjut / Perbaikan</div>';
+        if (it.fotoPerbaikanThumb) {
+          html += '<img class="detail-img" src="' + esc(safeUrl(it.fotoPerbaikanThumb)) + '" alt="Foto Perbaikan"' + imgFallbackAttrs(it.fotoPerbaikanId, 'w1000') + ' />';
+          if (safeUrl(it.fotoPerbaikanView)) {
+            html += '<a href="' + esc(safeUrl(it.fotoPerbaikanView)) + '" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--primary);font-weight:600;">↗ Buka foto perbaikan ukuran penuh</a>';
+          }
+        }
+        html += rowHtml('Deskripsi Perbaikan', it.deskripsiPerbaikan || '-') +
+                rowHtml('PIC Perbaikan', it.picPerbaikan || '-') +
+                rowHtml('Tanggal Perbaikan', it.tanggalPerbaikan || '-') +
+                rowHtml('Terakhir Update', it.waktuUpdate || '-');
+      }
+
+      document.getElementById('detailContent').innerHTML = html;
+
+      const fuBtn = document.getElementById('detFollowupBtn');
+      if (it.status === 'Complete') {
+        if (state.hasAdminPin) {
+          fuBtn.disabled = false;
+          fuBtn.className = 'btn btn-outline';
+          fuBtn.textContent = 'Perbaiki / Update Status (Admin)';
+          fuBtn.onclick = function () { requestFollowup(it.id); };
+        } else {
+          fuBtn.disabled = true;
+          fuBtn.className = 'btn btn-outline';
+          fuBtn.textContent = 'Terkunci — Status Complete';
+          fuBtn.onclick = null;
+        }
+      } else {
+        fuBtn.disabled = false;
+        fuBtn.className = 'btn btn-primary';
+        fuBtn.textContent = 'Perbaiki / Update Status';
+        fuBtn.onclick = function () { requestFollowup(it.id); };
+      }
+
+      const delBtn = document.getElementById('detDeleteBtn');
+      if (state.hasAdminPin) {
+        delBtn.style.display = 'inline-flex';
+        delBtn.onclick = function () { openDeleteModal(it.id); };
+      } else {
+        delBtn.style.display = 'none';
+      }
+
+      document.getElementById('detailModal').classList.add('show');
     }
 
     function openDeleteModal(id) {
@@ -1782,9 +2035,9 @@
 
       const btn = document.getElementById('btnConfirmDelete');
       btn.disabled = true;
-      setLoading(true, 'Menghapus laporan...');
+      setLoading(true, 'Menghapus temuan...');
 
-      callApi('deleteOtsc', { pin: state.pin, adminPin: adminPin, id: state.deletingId })
+      callApi('deleteFinding', { pin: state.pin, adminPin: adminPin, id: state.deletingId })
         .then(function (res) {
           btn.disabled = false;
           setLoading(false);
@@ -1792,7 +2045,7 @@
             showToast((res && res.message) || 'Gagal menghapus.', 'err');
             return;
           }
-          showToast(res.message || 'Laporan dihapus.', 'ok');
+          showToast(res.message || 'Temuan dihapus.', 'ok');
           closeModal('deleteModal');
           closeModal('detailModal');
           state.deletingId = null;
@@ -1812,23 +2065,126 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove('show');
       if (id === 'picModal') state.activePicKey = null;
-      if (id === 'editAuthModal') state.pendingEditId = null;
-      if (id === 'editModal') {
+      if (id === 'followupAuthModal') state.pendingFollowupId = null;
+      if (id === 'followupModal') {
         state.editingId = null;
-        state.editAdminPin = '';
+        state.followupAdminPin = '';
+        state.editingIsComplete = false;
+        state.editingHasExistingPhoto = false;
       }
     }
 
-    /* ============ DASHBOARD & PIC PERBAIKAN ============ */
+    /* ============ HELPER BULAN & RENTANG CUSTOM ============ */
+    function getObservationMonthKey(it) {
+      if (it.tanggalObservasiIso && /^\d{4}-\d{2}/.test(it.tanggalObservasiIso)) {
+        return it.tanggalObservasiIso.substring(0, 7);
+      }
+      if (it.tanggalObservasi) {
+        const m = String(it.tanggalObservasi).match(/^(\d{2})-(\d{2})-(\d{4})$/);
+        if (m) return m[3] + '-' + m[2];
+      }
+      if (it.waktuInput) {
+        const m = String(it.waktuInput).match(/^(\d{2})-(\d{2})-(\d{4})/);
+        if (m) return m[3] + '-' + m[2];
+      }
+      return '';
+    }
+
     function getRepairMonthKey(it) {
       if (it.tanggalPerbaikanIso && /^\d{4}-\d{2}/.test(it.tanggalPerbaikanIso)) {
         return it.tanggalPerbaikanIso.substring(0, 7);
       }
-      if (it.waktuInput) {
-        const m = it.waktuInput.match(/^(\d{2})-(\d{2})-(\d{4})/);
+      if (it.waktuUpdate) {
+        const m = it.waktuUpdate.match(/^(\d{2})-(\d{2})-(\d{4})/);
         if (m) return m[3] + '-' + m[2];
       }
+      if (it.tanggalObservasiIso && /^\d{4}-\d{2}/.test(it.tanggalObservasiIso)) {
+        return it.tanggalObservasiIso.substring(0, 7);
+      }
       return '';
+    }
+
+    function getAvailableYears() {
+      const nowYr = new Date().getFullYear();
+      const curYr = state.currentMonthKey ? parseInt(state.currentMonthKey.substring(0, 4), 10) : nowYr;
+      let minYr = curYr - 2;
+      let maxYr = curYr + 1;
+      const checkKey = function (mk) {
+        if (mk && /^\d{4}-\d{2}/.test(mk)) {
+          const y = parseInt(mk.substring(0, 4), 10);
+          if (!isNaN(y)) {
+            if (y < minYr) minYr = y;
+            if (y > maxYr) maxYr = y;
+          }
+        }
+      };
+      state.items.forEach(function (it) {
+        checkKey(getObservationMonthKey(it));
+        checkKey(getRepairMonthKey(it));
+      });
+      checkKey(state.kawCustomStart);
+      checkKey(state.kawCustomEnd);
+      checkKey(state.picCustomStart);
+      checkKey(state.picCustomEnd);
+      checkKey(state.picModalCustomStart);
+      checkKey(state.picModalCustomEnd);
+
+      const arr = [];
+      for (let y = minYr; y <= maxYr; y++) arr.push(String(y));
+      return arr;
+    }
+
+    function populateMonthYearSelectors(prefix, selectedKey) {
+      const years = getAvailableYears();
+      const now = new Date();
+      const fallback = state.currentMonthKey || (now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0'));
+      const key = /^\d{4}-\d{2}$/.test(String(selectedKey || '')) ? selectedKey : fallback;
+      const parts = key.split('-');
+      const selM = document.getElementById(prefix + 'M');
+      const selY = document.getElementById(prefix + 'Y');
+      if (!selM || !selY) return;
+
+      selM.innerHTML = MONTH_NAMES_ID.map(function (lbl, idx) {
+        const val = String(idx + 1).padStart(2, '0');
+        return '<option value="' + val + '">' + lbl + '</option>';
+      }).join('');
+      selY.innerHTML = years.map(function (yr) {
+        return '<option value="' + yr + '">' + yr + '</option>';
+      }).join('');
+
+      selM.value = parts[1];
+      selY.value = parts[0];
+    }
+
+    function readMonthYearSelector(prefix) {
+      const selM = document.getElementById(prefix + 'M');
+      const selY = document.getElementById(prefix + 'Y');
+      if (!selM || !selY || !selM.value || !selY.value) return '';
+      return selY.value + '-' + selM.value;
+    }
+
+    function normalizeMonthRange(startKey, endKey) {
+      let s = String(startKey || '');
+      let e = String(endKey || '');
+      const swapped = !!(s && e && s > e);
+      if (swapped) {
+        const tmp = s;
+        s = e;
+        e = tmp;
+      }
+      return { start: s, end: e, swapped: swapped };
+    }
+
+    function matchesPeriod(mk, mode, startKey, endKey) {
+      if (mode === 'ALL') return true;
+      if (mode === 'CUSTOM') {
+        if (!mk) return false;
+        const r = normalizeMonthRange(startKey, endKey);
+        if (r.start && mk < r.start) return false;
+        if (r.end && mk > r.end) return false;
+        return true;
+      }
+      return mk === mode;
     }
 
     function formatMonthLabel(key) {
@@ -1837,6 +2193,17 @@
       if (!m) return key;
       const idx = parseInt(m[2], 10) - 1;
       return (MONTH_NAMES_ID[idx] || m[2]) + ' ' + m[1];
+    }
+
+    function formatPeriodLabel(mode, startKey, endKey) {
+      if (!mode || mode === 'ALL') return 'Semua Bulan';
+      if (mode === 'CUSTOM') {
+        const r = normalizeMonthRange(startKey, endKey);
+        if (!r.start && !r.end) return 'Custom';
+        if (r.start === r.end) return formatMonthLabel(r.start);
+        return formatMonthLabel(r.start) + ' – ' + formatMonthLabel(r.end);
+      }
+      return formatMonthLabel(mode);
     }
 
     function getPicInitials(name) {
@@ -1869,41 +2236,80 @@
         '<span class="pic-initials">' + initials + '</span></div>';
     }
 
+    function buildRatingBoxHtml(title, avgTxt, dist, metaMap, denom) {
+      let rows = '';
+      for (let s = 1; s <= 5; s++) {
+        const d = dist[s] || { total: 0, open: 0 };
+        const pct = denom ? Math.round((d.total / denom) * 100) : 0;
+        const info = metaMap[s];
+        const rightTxt = d.total + ' temuan (' + pct + '%)' + (d.open > 0 ? ' • Open: ' + d.open : '');
+        rows +=
+          '<div class="bar-item rating-star-row">' +
+            '<div class="bar-head" style="font-size:12.5px;">' +
+              '<span class="rating-star-lbl">' + s + ' <span class="rating-star-ico">★</span><span class="rating-star-note">(' + info.note + ')</span></span>' +
+              '<span>' + rightTxt + '</span>' +
+            '</div>' +
+            '<div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + pct + '%;background:' + info.color + ';"></div></div>' +
+          '</div>';
+      }
+      return (
+        '<div class="rating-box">' +
+          '<div class="rating-box-head">' +
+            '<div class="rating-box-title">' + esc(title) + '</div>' +
+            '<div class="rating-box-avg">' + esc(avgTxt) + '</div>' +
+          '</div>' +
+          rows +
+        '</div>'
+      );
+    }
+
+    /* ============ DASHBOARD ============ */
     function renderDashboard() {
       const items = state.items;
       const total = items.length;
-      let thisMonth = 0;
-      let sumSafety = 0;
-      let cntSafety = 0;
-      const picSet = {};
-      const byKawasan = {};
-      const safetyDist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let non = 0, prog = 0, done = 0;
+      let sumSafety = 0, cntSafety = 0;
+      let sumPrio = 0, cntPrio = 0;
+      const safetyDist = { 1: { total: 0, open: 0 }, 2: { total: 0, open: 0 }, 3: { total: 0, open: 0 }, 4: { total: 0, open: 0 }, 5: { total: 0, open: 0 } };
+      const prioDist = { 1: { total: 0, open: 0 }, 2: { total: 0, open: 0 }, 3: { total: 0, open: 0 }, 4: { total: 0, open: 0 }, 5: { total: 0, open: 0 } };
 
       items.forEach(function (it) {
-        if (state.currentMonthKey && getRepairMonthKey(it) === state.currentMonthKey) {
-          thisMonth++;
-        }
-        const pName = String(it.picPerbaikan || '').trim().toLowerCase();
-        if (pName) picSet[pName] = true;
+        if (it.status === 'Complete') done++;
+        else if (it.status === 'In Progress') prog++;
+        else non++;
 
         const sVal = Math.round(it.kondisiSafety);
         if (sVal >= 1 && sVal <= 5) {
           sumSafety += it.kondisiSafety;
           cntSafety++;
-          safetyDist[sVal]++;
+          safetyDist[sVal].total++;
+          if (it.status !== 'Complete') safetyDist[sVal].open++;
         }
 
-        const k = it.kawasan || 'Lainnya';
-        byKawasan[k] = (byKawasan[k] || 0) + 1;
+        const pVal = Math.round(it.prioritas);
+        if (pVal >= 1 && pVal <= 5) {
+          sumPrio += it.prioritas;
+          cntPrio++;
+          prioDist[pVal].total++;
+          if (it.status !== 'Complete') prioDist[pVal].open++;
+        }
       });
 
-      const avgSafetyStr = cntSafety ? (sumSafety / cntSafety).toFixed(1) : '-';
-
       document.getElementById('kpiGrid').innerHTML =
-        kpiHtml('Total Koreksi', total, 'var(--text)') +
-        kpiHtml('Bulan Ini', thisMonth, 'var(--ok)') +
-        kpiHtml('PIC Aktif', Object.keys(picSet).length, 'var(--primary)') +
-        kpiHtml('Rata-rata Safety', avgSafetyStr === '-' ? '-' : avgSafetyStr + '★', '#d97706');
+        kpiHtml('Total Temuan', total, 'var(--text)') +
+        kpiHtml('Non Progress', non, 'var(--danger)') +
+        kpiHtml('In Progress', prog, 'var(--warn)') +
+        kpiHtml('Complete', done, 'var(--ok)');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('completionPctTxt').textContent = pct + '% (' + done + '/' + total + ')';
+      document.getElementById('completionBar').style.width = pct + '%';
+
+      const avgSafetyStr = cntSafety ? (sumSafety / cntSafety).toFixed(1) + '/5 ★' : '-';
+      const avgPrioStr = cntPrio ? (sumPrio / cntPrio).toFixed(1) + '/5 ★' : '-';
+      document.getElementById('avgRatingTxt').textContent = total
+        ? 'Rata-rata Kondisi Safety: ' + avgSafetyStr + ' • Rata-rata Prioritas: ' + avgPrioStr
+        : 'Belum ada data observasi.';
 
       const safetyMeta = {
         1: { note: 'Terburuk', color: '#dc2626' },
@@ -1912,48 +2318,162 @@
         4: { note: 'Baik', color: '#65a30d' },
         5: { note: 'Terbaik', color: '#059669' }
       };
+      const prioMeta = {
+        1: { note: 'Rendah', color: '#059669' },
+        2: { note: 'Ringan', color: '#65a30d' },
+        3: { note: 'Sedang', color: '#d97706' },
+        4: { note: 'Tinggi', color: '#ea580c' },
+        5: { note: 'Segera', color: '#dc2626' }
+      };
 
-      let rows = '';
-      for (let s = 1; s <= 5; s++) {
-        const cnt = safetyDist[s];
-        const pct = cntSafety ? Math.round((cnt / cntSafety) * 100) : 0;
-        const info = safetyMeta[s];
-        rows +=
-          '<div class="bar-item rating-star-row">' +
-            '<div class="bar-head" style="font-size:12.5px;">' +
-              '<span class="rating-star-lbl">' + s + ' <span class="rating-star-ico">★</span><span class="rating-star-note">(' + info.note + ')</span></span>' +
-              '<span>' + cnt + ' laporan (' + pct + '%)</span>' +
-            '</div>' +
-            '<div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + pct + '%;background:' + info.color + ';"></div></div>' +
-          '</div>';
-      }
+      document.getElementById('ratingBreakdownWrap').innerHTML =
+        buildRatingBoxHtml('Kondisi Safety', 'Rata-rata: ' + avgSafetyStr, safetyDist, safetyMeta, cntSafety) +
+        buildRatingBoxHtml('Prioritas Penyelesaian', 'Rata-rata: ' + avgPrioStr, prioDist, prioMeta, cntPrio);
 
-      document.getElementById('safetyBreakdownWrap').innerHTML =
-        '<div class="rating-box">' +
-          '<div class="rating-box-head">' +
-            '<div class="rating-box-title">Distribusi Kondisi Safety</div>' +
-            '<div class="rating-box-avg">Rata-rata: ' + (avgSafetyStr === '-' ? '-' : avgSafetyStr + '/5 ★') + '</div>' +
-          '</div>' +
-          rows +
-        '</div>';
+      const statusData = [
+        { label: 'Non Progress', count: non, color: 'var(--danger)' },
+        { label: 'In Progress', count: prog, color: 'var(--warn)' },
+        { label: 'Complete', count: done, color: 'var(--ok)' }
+      ];
+      document.getElementById('statusBars').innerHTML = statusData.map(function (s) {
+        const w = total ? Math.round((s.count / total) * 100) : 0;
+        return '<div class="bar-item"><div class="bar-head"><span>' + s.label + '</span><span>' + s.count + ' (' + w + '%)</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:' + s.color + ';"></div></div></div>';
+      }).join('');
 
-      const kawArr = Object.keys(byKawasan).map(function (k) {
-        return { name: k, total: byKawasan[k] };
-      }).sort(function (a, b) { return b.total - a.total; });
-
-      const maxKaw = kawArr.length ? kawArr[0].total : 1;
-      document.getElementById('kawasanBars').innerHTML = kawArr.length
-        ? kawArr.map(function (k) {
-            const w = Math.round((k.total / maxKaw) * 100);
-            return '<div class="bar-item"><div class="bar-head"><span>' + esc(k.name) + '</span><span>' + k.total + ' koreksi</span></div>' +
-              '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:var(--primary);"></div></div></div>';
-          }).join('')
-        : '<div class="hint">Belum ada data koreksi.</div>';
-
+      populateKawMonthDropdown();
+      renderKawasanBars();
       populatePicMonthDropdown();
       renderPicPerformance();
     }
 
+    /* ============ JUMLAH TEMUAN PER KAWASAN (SORT + PERIOD + 0 TEMUAN) ============ */
+    function populateKawMonthDropdown() {
+      const sel = document.getElementById('kawDashMonth');
+      const prev = sel.value;
+      const monthSet = {};
+      if (state.currentMonthKey) monthSet[state.currentMonthKey] = true;
+
+      state.items.forEach(function (it) {
+        const mk = getObservationMonthKey(it);
+        if (mk) monthSet[mk] = true;
+      });
+
+      const keys = Object.keys(monthSet).sort().reverse();
+      sel.innerHTML =
+        '<option value="ALL">Semua Bulan</option>' +
+        keys.map(function (k) {
+          const suffix = k === state.currentMonthKey ? ' (Bulan ini)' : '';
+          return '<option value="' + esc(k) + '">' + esc(formatMonthLabel(k) + suffix) + '</option>';
+        }).join('') +
+        '<option value="CUSTOM">Custom (Rentang Bulan)</option>';
+
+      if (state.kawDashMonthInit && (prev === 'ALL' || prev === 'CUSTOM' || monthSet[prev])) {
+        sel.value = prev;
+      } else {
+        sel.value = 'ALL';
+        state.kawDashMonthInit = true;
+      }
+
+      if (!state.kawCustomStart) state.kawCustomStart = state.currentMonthKey || (keys[0] || '');
+      if (!state.kawCustomEnd) state.kawCustomEnd = state.currentMonthKey || (keys[0] || '');
+      populateMonthYearSelectors('kawCustomStart', state.kawCustomStart);
+      populateMonthYearSelectors('kawCustomEnd', state.kawCustomEnd);
+      document.getElementById('kawSortOrder').value = state.kawSortOrder || 'DESC';
+      document.getElementById('kawCustomRange').classList.toggle('show', sel.value === 'CUSTOM');
+    }
+
+    function onKawMonthChange() {
+      const selVal = document.getElementById('kawDashMonth').value;
+      document.getElementById('kawCustomRange').classList.toggle('show', selVal === 'CUSTOM');
+      if (selVal === 'CUSTOM') {
+        populateMonthYearSelectors('kawCustomStart', state.kawCustomStart);
+        populateMonthYearSelectors('kawCustomEnd', state.kawCustomEnd);
+      }
+      renderKawasanBars();
+    }
+
+    function onKawCustomChange() {
+      state.kawCustomStart = readMonthYearSelector('kawCustomStart');
+      state.kawCustomEnd = readMonthYearSelector('kawCustomEnd');
+      renderKawasanBars();
+    }
+
+    function onKawSortChange() {
+      state.kawSortOrder = document.getElementById('kawSortOrder').value || 'DESC';
+      renderKawasanBars();
+    }
+
+    function renderKawasanBars() {
+      const selMonth = document.getElementById('kawDashMonth').value || 'ALL';
+      const sortOrder = state.kawSortOrder || 'DESC';
+      const swapNote = document.getElementById('kawCustomSwapNote');
+
+      if (selMonth === 'CUSTOM') {
+        const r = normalizeMonthRange(state.kawCustomStart, state.kawCustomEnd);
+        if (r.swapped) {
+          swapNote.textContent = 'Urutan bulan otomatis disesuaikan: ' + formatMonthLabel(r.start) + ' – ' + formatMonthLabel(r.end);
+          swapNote.classList.add('show');
+        } else {
+          swapNote.classList.remove('show');
+        }
+      } else {
+        swapNote.classList.remove('show');
+      }
+
+      // Masukkan semua kawasan dari Master_Kawasan mulai dari 0
+      const byKawasan = {};
+      state.kawasanList.forEach(function (entry) {
+        const name = String(entry.kawasan || '').trim();
+        if (name && !byKawasan[name]) {
+          byKawasan[name] = { name: name, total: 0, open: 0 };
+        }
+      });
+
+      state.items.forEach(function (it) {
+        const mk = getObservationMonthKey(it);
+        if (!matchesPeriod(mk, selMonth, state.kawCustomStart, state.kawCustomEnd)) return;
+        const k = String(it.kawasan || '').trim() || 'Lainnya';
+        if (!byKawasan[k]) byKawasan[k] = { name: k, total: 0, open: 0 };
+        byKawasan[k].total++;
+        if (it.status !== 'Complete') byKawasan[k].open++;
+      });
+
+      const kawArr = Object.keys(byKawasan).map(function (k) { return byKawasan[k]; });
+      kawArr.sort(function (a, b) {
+        if (a.total !== b.total) {
+          return sortOrder === 'ASC' ? (a.total - b.total) : (b.total - a.total);
+        }
+        if (a.open !== b.open) {
+          return sortOrder === 'ASC' ? (a.open - b.open) : (b.open - a.open);
+        }
+        return a.name.localeCompare(b.name, 'id');
+      });
+
+      const periodTxt = formatPeriodLabel(selMonth, state.kawCustomStart, state.kawCustomEnd);
+      const zeroCount = kawArr.filter(function (x) { return x.total === 0; }).length;
+      const withCount = kawArr.length - zeroCount;
+      document.getElementById('kawSummarySub').textContent =
+        'Periode: ' + periodTxt + ' • ' + withCount + ' kawasan ada temuan • ' + zeroCount + ' kawasan tanpa temuan (0)';
+
+      const wrap = document.getElementById('kawasanBars');
+      if (!kawArr.length) {
+        wrap.innerHTML = '<div class="hint">Belum ada data kawasan atau temuan.</div>';
+        return;
+      }
+
+      const maxKaw = kawArr.reduce(function (m, x) { return Math.max(m, x.total); }, 1);
+      wrap.innerHTML = kawArr.map(function (k) {
+        const w = k.total > 0 ? Math.round((k.total / maxKaw) * 100) : 0;
+        const rightHtml = k.total === 0
+          ? '<span style="color:var(--muted);font-weight:600;">0 (Tidak ada)</span>'
+          : '<span>' + k.total + ' (Open: ' + k.open + ')</span>';
+        return '<div class="bar-item"><div class="bar-head"><span>' + esc(k.name) + '</span>' + rightHtml + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:var(--primary);"></div></div></div>';
+      }).join('');
+    }
+
+    /* ============ PIC PERBAIKAN (BULAN INI / SEMUA / CUSTOM) ============ */
     function populatePicMonthDropdown() {
       const sel = document.getElementById('picDashMonth');
       const prev = sel.value;
@@ -1970,60 +2490,105 @@
       sel.innerHTML = keys.map(function (k) {
         const suffix = k === state.currentMonthKey ? ' (Bulan ini)' : '';
         return '<option value="' + esc(k) + '">' + esc(formatMonthLabel(k) + suffix) + '</option>';
-      }).join('') + '<option value="ALL">Semua Bulan</option>';
+      }).join('') +
+      '<option value="ALL">Semua Bulan</option>' +
+      '<option value="CUSTOM">Custom (Rentang Bulan)</option>';
 
-      if (state.picDashMonthInit && (prev === 'ALL' || monthSet[prev])) {
+      if (state.picDashMonthInit && (prev === 'ALL' || prev === 'CUSTOM' || monthSet[prev])) {
         sel.value = prev;
       } else {
         sel.value = state.currentMonthKey || (keys[0] || 'ALL');
         state.picDashMonthInit = true;
       }
+
+      if (!state.picCustomStart) state.picCustomStart = state.currentMonthKey || (keys[0] || '');
+      if (!state.picCustomEnd) state.picCustomEnd = state.currentMonthKey || (keys[0] || '');
+      populateMonthYearSelectors('picCustomStart', state.picCustomStart);
+      populateMonthYearSelectors('picCustomEnd', state.picCustomEnd);
+      document.getElementById('picCustomRange').classList.toggle('show', sel.value === 'CUSTOM');
+    }
+
+    function onPicMonthChange() {
+      const selVal = document.getElementById('picDashMonth').value;
+      document.getElementById('picCustomRange').classList.toggle('show', selVal === 'CUSTOM');
+      if (selVal === 'CUSTOM') {
+        populateMonthYearSelectors('picCustomStart', state.picCustomStart);
+        populateMonthYearSelectors('picCustomEnd', state.picCustomEnd);
+      }
+      renderPicPerformance();
+    }
+
+    function onPicCustomChange() {
+      state.picCustomStart = readMonthYearSelector('picCustomStart');
+      state.picCustomEnd = readMonthYearSelector('picCustomEnd');
+      renderPicPerformance();
     }
 
     function renderPicPerformance() {
       const wrap = document.getElementById('picPerfWrap');
       const selMonth = document.getElementById('picDashMonth').value || 'ALL';
+      const swapNote = document.getElementById('picCustomSwapNote');
+
+      if (selMonth === 'CUSTOM') {
+        const r = normalizeMonthRange(state.picCustomStart, state.picCustomEnd);
+        if (r.swapped) {
+          swapNote.textContent = 'Urutan bulan otomatis disesuaikan: ' + formatMonthLabel(r.start) + ' – ' + formatMonthLabel(r.end);
+          swapNote.classList.add('show');
+        } else {
+          swapNote.classList.remove('show');
+        }
+      } else {
+        swapNote.classList.remove('show');
+      }
+
+      const periodLabel = formatPeriodLabel(selMonth, state.picCustomStart, state.picCustomEnd);
       const stats = {};
 
       state.items.forEach(function (it) {
         const nama = String(it.picPerbaikan || '').trim();
         if (!nama) return;
+        if (it.status !== 'Complete' && it.status !== 'In Progress') return;
         const mk = getRepairMonthKey(it);
-        if (selMonth !== 'ALL' && mk !== selMonth) return;
+        if (!matchesPeriod(mk, selMonth, state.picCustomStart, state.picCustomEnd)) return;
 
         const key = nama.toLowerCase();
         if (!stats[key]) {
           const master = state.picPhotoMap[key];
-          stats[key] = { key: key, nama: master ? master.nama : nama, total: 0 };
+          stats[key] = { key: key, nama: master ? master.nama : nama, complete: 0, inProgress: 0 };
         }
-        stats[key].total++;
+        if (it.status === 'Complete') stats[key].complete++;
+        else stats[key].inProgress++;
       });
 
       const arr = Object.keys(stats).map(function (k) { return stats[k]; });
       arr.sort(function (a, b) {
-        if (b.total !== a.total) return b.total - a.total;
+        if (b.complete !== a.complete) return b.complete - a.complete;
+        if (b.inProgress !== a.inProgress) return b.inProgress - a.inProgress;
         return a.nama.localeCompare(b.nama, 'id');
       });
 
       if (!arr.length) {
-        wrap.innerHTML = '<div class="empty-state" style="padding:18px 12px;">Belum ada catatan koreksi untuk <strong>' + esc(formatMonthLabel(selMonth)) + '</strong>.</div>';
+        wrap.innerHTML = '<div class="empty-state" style="padding:18px 12px;">Belum ada catatan perbaikan untuk <strong>' + esc(periodLabel) + '</strong>.</div>';
         return;
       }
 
-      const maxVal = Math.max(1, arr[0].total);
+      const maxVal = Math.max(1, arr[0].complete || arr[0].inProgress);
       wrap.innerHTML = arr.map(function (p) {
-        const w = Math.round((p.total / maxVal) * 100);
+        const w = Math.round(((p.complete || 0) / maxVal) * 100);
+        const sub = p.inProgress > 0
+          ? 'Complete: ' + p.complete + ' • In Progress: ' + p.inProgress
+          : 'Complete di ' + periodLabel;
         return (
           '<button type="button" class="pic-row" data-pic="' + esc(p.key) + '" onclick="openPicModal(this.dataset.pic)">' +
             buildPicAvatarHtml(p.nama, 42) +
             '<div class="pic-info">' +
               '<div class="pic-name">' + esc(p.nama) + '</div>' +
-              '<div class="pic-sub">Koreksi di ' + esc(formatMonthLabel(selMonth)) + '</div>' +
+              '<div class="pic-sub">' + esc(sub) + '</div>' +
               '<div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:' + w + '%;background:var(--ok);"></div></div>' +
             '</div>' +
             '<div class="pic-score">' +
-              '<div class="pic-num">' + p.total + '</div>' +
-              '<div class="pic-num-lbl">koreksi</div>' +
+              '<div class="pic-num">' + p.complete + '</div>' +
+              '<div class="pic-num-lbl">temuan</div>' +
             '</div>' +
             '<span class="pic-chev">›</span>' +
           '</button>'
@@ -2033,13 +2598,26 @@
 
     function openPicModal(picKey) {
       state.activePicKey = picKey;
-      state.picModalMonth = document.getElementById('picDashMonth').value || 'ALL';
+      const dashMode = document.getElementById('picDashMonth').value || 'ALL';
+      state.picModalMonth = dashMode;
+      state.picModalCustomStart = state.picCustomStart || state.currentMonthKey;
+      state.picModalCustomEnd = state.picCustomEnd || state.currentMonthKey;
       renderPicModal();
       document.getElementById('picModal').classList.add('show');
     }
 
     function setPicModalMonth(mk) {
       state.picModalMonth = mk;
+      if (mk === 'CUSTOM') {
+        if (!state.picModalCustomStart) state.picModalCustomStart = state.currentMonthKey;
+        if (!state.picModalCustomEnd) state.picModalCustomEnd = state.currentMonthKey;
+      }
+      renderPicModal();
+    }
+
+    function onPicModalCustomChange() {
+      state.picModalCustomStart = readMonthYearSelector('picModalStart');
+      state.picModalCustomEnd = readMonthYearSelector('picModalEnd');
       renderPicModal();
     }
 
@@ -2047,21 +2625,33 @@
       const picKey = state.activePicKey;
       if (!picKey) return;
 
+      const sheet = document.querySelector('#picModal .modal-sheet');
+      const prevScroll = sheet ? sheet.scrollTop : 0;
+
       const allItems = state.items.filter(function (it) {
-        return String(it.picPerbaikan || '').trim().toLowerCase() === picKey;
+        return String(it.picPerbaikan || '').trim().toLowerCase() === picKey &&
+          (it.status === 'Complete' || it.status === 'In Progress');
       });
 
       const master = state.picPhotoMap[picKey];
       const picName = master ? master.nama : (allItems[0] ? allItems[0].picPerbaikan : picKey);
 
-      let totalSel = 0;
+      let totalAllComplete = 0, totalInProg = 0, totalSelComplete = 0;
       const byMonth = {};
-      if (state.currentMonthKey) byMonth[state.currentMonthKey] = 0;
+      if (state.currentMonthKey) byMonth[state.currentMonthKey] = { complete: 0, inProgress: 0 };
 
       allItems.forEach(function (it) {
         const mk = getRepairMonthKey(it) || 'Lainnya';
-        byMonth[mk] = (byMonth[mk] || 0) + 1;
-        if (state.picModalMonth === 'ALL' || mk === state.picModalMonth) totalSel++;
+        if (!byMonth[mk]) byMonth[mk] = { complete: 0, inProgress: 0 };
+        const inSel = matchesPeriod(mk === 'Lainnya' ? '' : mk, state.picModalMonth, state.picModalCustomStart, state.picModalCustomEnd);
+        if (it.status === 'Complete') {
+          totalAllComplete++;
+          byMonth[mk].complete++;
+          if (inSel) totalSelComplete++;
+        } else {
+          totalInProg++;
+          byMonth[mk].inProgress++;
+        }
       });
 
       const fotoPicLink = master && safeUrl(master.fotoView)
@@ -2072,75 +2662,115 @@
         buildPicAvatarHtml(picName, 50) +
         '<div>' +
           '<h3 class="modal-title">' + esc(picName) + '</h3>' +
-          '<div class="hint" style="margin-top:1px;">Riwayat Koreksi OTS' + (fotoPicLink ? ' • ' + fotoPicLink : '') + '</div>' +
+          '<div class="hint" style="margin-top:1px;">Riwayat PIC Perbaikan' + (fotoPicLink ? ' • ' + fotoPicLink : '') + '</div>' +
         '</div>';
 
       const monthKeys = Object.keys(byMonth).sort().reverse();
-      const maxMonth = Math.max.apply(null, [1].concat(monthKeys.map(function (k) { return byMonth[k]; })));
+      const maxMonth = Math.max.apply(null, [1].concat(monthKeys.map(function (k) { return byMonth[k].complete + byMonth[k].inProgress; })));
 
       const filtered = allItems.filter(function (it) {
-        if (state.picModalMonth === 'ALL') return true;
-        return (getRepairMonthKey(it) || 'Lainnya') === state.picModalMonth;
+        const mk = getRepairMonthKey(it) || '';
+        return matchesPeriod(mk, state.picModalMonth, state.picModalCustomStart, state.picModalCustomEnd);
       }).sort(function (a, b) {
-        return (b.tanggalPerbaikanIso || '').localeCompare(a.tanggalPerbaikanIso || '');
+        const da = a.tanggalPerbaikanIso || a.tanggalObservasiIso || '';
+        const db = b.tanggalPerbaikanIso || b.tanggalObservasiIso || '';
+        return db.localeCompare(da);
       });
 
-      const summaryLbl = state.picModalMonth === 'ALL' ? 'Semua Bulan' : formatMonthLabel(state.picModalMonth);
+      const summaryLbl = formatPeriodLabel(state.picModalMonth, state.picModalCustomStart, state.picModalCustomEnd);
+      const modalSwap = state.picModalMonth === 'CUSTOM'
+        ? normalizeMonthRange(state.picModalCustomStart, state.picModalCustomEnd)
+        : { swapped: false };
 
       let html =
         '<div class="pic-mini-grid">' +
-          '<div class="pic-mini-card"><div class="pic-mini-val" style="color:var(--ok);">' + totalSel + '</div><div class="pic-mini-lbl">' + esc(summaryLbl) + '</div></div>' +
-          '<div class="pic-mini-card"><div class="pic-mini-val" style="color:var(--primary);">' + allItems.length + '</div><div class="pic-mini-lbl">Total Semua</div></div>' +
+          '<div class="pic-mini-card"><div class="pic-mini-val" style="color:var(--ok);">' + totalSelComplete + '</div><div class="pic-mini-lbl">Complete (' + esc(summaryLbl) + ')</div></div>' +
+          '<div class="pic-mini-card"><div class="pic-mini-val" style="color:var(--primary);">' + totalAllComplete + '</div><div class="pic-mini-lbl">Total Semua</div></div>' +
+          '<div class="pic-mini-card"><div class="pic-mini-val" style="color:var(--warn);">' + totalInProg + '</div><div class="pic-mini-lbl">In Progress</div></div>' +
         '</div>' +
-        '<div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">Total Koreksi per Bulan</div>' +
+        '<div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">Total Perbaikan per Bulan</div>' +
         '<div class="chip-row" style="margin-bottom:8px;">' +
           '<button type="button" class="chip ' + (state.picModalMonth === 'ALL' ? 'active' : '') + '" data-m="ALL" onclick="setPicModalMonth(this.dataset.m)">Semua Bulan</button>' +
+          '<button type="button" class="chip ' + (state.picModalMonth === 'CUSTOM' ? 'active' : '') + '" data-m="CUSTOM" onclick="setPicModalMonth(this.dataset.m)">Custom</button>' +
           monthKeys.map(function (mk) {
             return '<button type="button" class="chip ' + (state.picModalMonth === mk ? 'active' : '') + '" data-m="' + esc(mk) + '" onclick="setPicModalMonth(this.dataset.m)">' + esc(formatMonthLabel(mk)) + '</button>';
           }).join('') +
         '</div>';
 
+      if (state.picModalMonth === 'CUSTOM') {
+        html +=
+          '<div class="custom-range-box show">' +
+            '<div class="custom-range-row-pair">' +
+              '<div class="range-field">' +
+                '<span class="range-lbl">Dari</span>' +
+                '<select id="picModalStartM" onchange="onPicModalCustomChange()"></select>' +
+                '<select id="picModalStartY" onchange="onPicModalCustomChange()"></select>' +
+              '</div>' +
+              '<div class="range-field">' +
+                '<span class="range-lbl">Sampai</span>' +
+                '<select id="picModalEndM" onchange="onPicModalCustomChange()"></select>' +
+                '<select id="picModalEndY" onchange="onPicModalCustomChange()"></select>' +
+              '</div>' +
+            '</div>' +
+            (modalSwap.swapped
+              ? '<div class="range-swap-note show">Urutan bulan otomatis disesuaikan: ' + esc(formatMonthLabel(modalSwap.start) + ' – ' + formatMonthLabel(modalSwap.end)) + '</div>'
+              : '') +
+          '</div>';
+      }
+
       html += monthKeys.map(function (mk) {
-        const tot = byMonth[mk];
+        const d = byMonth[mk];
+        const tot = d.complete + d.inProgress;
         const w = Math.round((tot / maxMonth) * 100);
         const activeCls = state.picModalMonth === mk ? ' active' : '';
         return (
           '<button type="button" class="pic-month-btn' + activeCls + '" data-m="' + esc(mk) + '" onclick="setPicModalMonth(this.dataset.m)">' +
             '<div class="bar-head" style="margin-bottom:3px;font-size:12.5px;">' +
               '<span>' + esc(formatMonthLabel(mk)) + '</span>' +
-              '<span>' + tot + ' koreksi</span>' +
+              '<span>' + d.complete + ' Complete' + (d.inProgress ? ' • ' + d.inProgress + ' In Progress' : '') + '</span>' +
             '</div>' +
             '<div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + w + '%;background:var(--ok);"></div></div>' +
           '</button>'
         );
       }).join('');
 
-      html += '<div style="font-size:13.5px;font-weight:700;margin:14px 0 4px;">Riwayat Foto & Tindakan (' + esc(summaryLbl) + ')</div>';
+      html += '<div style="font-size:13.5px;font-weight:700;margin:14px 0 4px;">Riwayat Temuan & Foto (' + esc(summaryLbl) + ')</div>';
 
       if (!filtered.length) {
-        html += '<div class="empty-state" style="padding:18px 12px;">Belum ada riwayat koreksi pada periode ini.</div>';
+        html += '<div class="empty-state" style="padding:18px 12px;">Belum ada riwayat perbaikan pada periode ini.</div>';
       } else {
         html += '<div class="pic-hist-list">' + filtered.map(function (it) {
+          const hasAfter = !!safeUrl(it.fotoPerbaikanThumb);
+          const hasBefore = !!safeUrl(it.buktiTemuanThumb);
+          let photosHtml = '';
+          if (hasBefore || hasAfter) {
+            const pairCls = (hasBefore && hasAfter) ? 'pic-photo-pair' : 'pic-photo-pair single';
+            photosHtml = '<div class="' + pairCls + '">';
+            if (hasBefore) {
+              photosHtml += '<a class="pic-photo-box" href="' + esc(safeUrl(it.buktiTemuanView) || safeUrl(it.buktiTemuanThumb)) + '" target="_blank" rel="noopener">' +
+                '<img src="' + esc(safeUrl(it.buktiTemuanThumb)) + '" alt="Foto Temuan" loading="lazy"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
+                '<span class="pic-photo-tag">Sebelum</span></a>';
+            }
+            if (hasAfter) {
+              photosHtml += '<a class="pic-photo-box" href="' + esc(safeUrl(it.fotoPerbaikanView) || safeUrl(it.fotoPerbaikanThumb)) + '" target="_blank" rel="noopener">' +
+                '<img src="' + esc(safeUrl(it.fotoPerbaikanThumb)) + '" alt="Foto Perbaikan" loading="lazy"' + imgFallbackAttrs(it.fotoPerbaikanId, 'w1000') + ' />' +
+                '<span class="pic-photo-tag" style="background:rgba(5,150,105,0.88);">Sesudah</span></a>';
+            }
+            photosHtml += '</div>';
+          }
+
           return (
             '<div class="pic-hist-card">' +
               '<div class="pic-hist-top">' +
                 '<span class="id-tag">' + esc(it.id) + '</span>' +
-                '<span class="hint" style="margin:0;">' + esc(it.tanggalPerbaikan || '-') + '</span>' +
+                '<span class="badge-inline ' + statusClass(it.status) + '">' + esc(it.status) + '</span>' +
               '</div>' +
               '<div style="font-size:14.5px;font-weight:700;">' + esc(it.kawasan || '-') + '</div>' +
-              '<div style="font-size:12.5px;color:#334155;margin-top:4px;"><strong>Temuan:</strong> ' + esc(it.deskripsiTemuan || '-') + '</div>' +
-              '<div style="font-size:12.5px;color:#0f172a;margin-top:2px;"><strong>Perbaikan:</strong> ' + esc(it.deskripsiPerbaikan || '-') + '</div>' +
-              '<div class="pic-photo-pair">' +
-                '<a class="pic-photo-box" href="' + esc(safeUrl(it.buktiTemuanView) || safeUrl(it.buktiTemuanThumb)) + '" target="_blank" rel="noopener">' +
-                  '<img src="' + esc(safeUrl(it.buktiTemuanThumb)) + '" alt="Sebelum" loading="lazy"' + imgFallbackAttrs(it.buktiTemuanId, 'w1000') + ' />' +
-                  '<span class="img-tag">Sebelum</span>' +
-                '</a>' +
-                '<a class="pic-photo-box" href="' + esc(safeUrl(it.buktiPerbaikanView) || safeUrl(it.buktiPerbaikanThumb)) + '" target="_blank" rel="noopener">' +
-                  '<img src="' + esc(safeUrl(it.buktiPerbaikanThumb)) + '" alt="Sesudah" loading="lazy"' + imgFallbackAttrs(it.buktiPerbaikanId, 'w1000') + ' />' +
-                  '<span class="img-tag after">Sesudah</span>' +
-                '</a>' +
-              '</div>' +
-              '<div style="display:flex;justify-content:flex-end;">' +
+              '<div class="hint" style="margin:2px 0 6px;">Tgl Perbaikan: ' + esc(it.tanggalPerbaikan || '-') + '</div>' +
+              '<div style="font-size:12.5px;color:#334155;"><strong>Temuan:</strong> ' + esc(it.deskripsiTemuan || '-') + '</div>' +
+              '<div style="font-size:12.5px;color:#0f172a;margin-top:3px;"><strong>Perbaikan:</strong> ' + esc(it.deskripsiPerbaikan || '-') + '</div>' +
+              photosHtml +
+              '<div style="display:flex;justify-content:flex-end;margin-top:6px;">' +
                 '<button type="button" class="btn btn-outline btn-sm" onclick="openDetailModal(\'' + escAttr(it.id) + '\')">Lihat Detail</button>' +
               '</div>' +
             '</div>'
@@ -2149,6 +2779,12 @@
       }
 
       document.getElementById('picModalBody').innerHTML = html;
+
+      if (state.picModalMonth === 'CUSTOM') {
+        populateMonthYearSelectors('picModalStart', state.picModalCustomStart);
+        populateMonthYearSelectors('picModalEnd', state.picModalCustomEnd);
+      }
+      if (sheet) sheet.scrollTop = prevScroll;
     }
 
     function kpiHtml(label, val, color) {
