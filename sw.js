@@ -1,5 +1,5 @@
-const CACHE_NAME = 'volac-observe-shell-v6';
-const PREFIX = 'volac-observe-shell-';
+const CACHE_NAME = 'volac-ots-shell-v4';
+const PREFIX = 'volac-ots-shell-';
 const SHELL_FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
